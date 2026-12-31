@@ -24,12 +24,74 @@ const VALID_EFFECTS = new Set([
   "none",
 ]);
 
+const PRESETS = [
+  {
+    id: "sol-obsidian",
+    label: "Sol Obsidian",
+    swatchTop: "#8c4a67",
+    swatchBottom: "#232a35",
+    cfg: { palette: "aerogris-sol", mode: "dark", effect: "obsidian-caustics", radius: 4, glassOpacity: 52 },
+  },
+  {
+    id: "sol-aurora",
+    label: "Sol Aurora",
+    swatchTop: "#9e5877",
+    swatchBottom: "#3b434f",
+    cfg: { palette: "aerogris-sol", mode: "dark", effect: "fluted-aurora", radius: 4, glassOpacity: 48 },
+  },
+  {
+    id: "sol-traces",
+    label: "Sol Traces",
+    swatchTop: "#c484a1",
+    swatchBottom: "#1b2028",
+    cfg: { palette: "aerogris-sol", mode: "dark", effect: "optical-traces", radius: 4, glassOpacity: 50 },
+  },
+  {
+    id: "sol-alabaster",
+    label: "Sol Alabaster",
+    swatchTop: "#f3f6fa",
+    swatchBottom: "#7c3b58",
+    cfg: { palette: "aerogris-sol", mode: "light", effect: "obsidian-caustics", radius: 4, glassOpacity: 58 },
+  },
+  {
+    id: "slate-studio",
+    label: "Slate Studio",
+    swatchTop: "#616a78",
+    swatchBottom: "#1b2028",
+    cfg: { palette: "aerogris", mode: "dark", effect: "obsidian-caustics", radius: 4, glassOpacity: 52 },
+  },
+  {
+    id: "slate-alabaster",
+    label: "Slate Alabaster",
+    swatchTop: "#f3f6fa",
+    swatchBottom: "#3e5f80",
+    cfg: { palette: "aerogris", mode: "light", effect: "obsidian-caustics", radius: 4, glassOpacity: 58 },
+  },
+  {
+    id: "eco-sharp",
+    label: "Eco Sharp (0% CPU)",
+    swatchTop: "#874864",
+    swatchBottom: "#13171d",
+    cfg: { palette: "aerogris-sol", mode: "dark", effect: "static-glass", radius: 0, glassOpacity: 68 },
+  },
+];
+
+const EFFECT_MENU_ITEMS = [
+  ["obsidian-caustics", "Obsidian Caustics"],
+  ["fluted-aurora", "Fluted Aurora"],
+  ["optical-traces", "Optical Traces"],
+  ["static-glass", "Static Glass (0% CPU)"],
+  ["none", "None"],
+];
+
 let chromeHandle = null;
 let sss = null;
 let dynamicSheetURI = null;
 let prefObserver = null;
 let registeredPaneId = null;
 let tokensBundle = null;
+let extensionRootURI = null;
+let batching = false;
 
 function log(msg) {
   try {
@@ -300,9 +362,162 @@ function applyTheme() {
   syncNativeColorScheme(cfg.mode);
 }
 
+function getActivePresetId(cfgArg) {
+  const cfg = cfgArg || getConfig();
+  for (const p of PRESETS) {
+    if (
+      p.cfg.palette === cfg.palette &&
+      p.cfg.mode === cfg.mode &&
+      p.cfg.effect === cfg.effect &&
+      p.cfg.radius === cfg.radius &&
+      p.cfg.glassOpacity === cfg.glassOpacity
+    ) {
+      return p.id;
+    }
+  }
+  return null;
+}
+
+function setRadioChecked(item, checked) {
+  if (!item) return;
+  if (checked) {
+    item.setAttribute("checked", "true");
+  } else {
+    item.removeAttribute("checked");
+  }
+}
+
+function buildStylePopup(doc, idPrefix) {
+  const popup = doc.createXULElement("menupopup");
+  popup.id = `${idPrefix}-popup`;
+
+  for (const preset of PRESETS) {
+    const item = doc.createXULElement("menuitem");
+    item.id = `${idPrefix}-preset-${preset.id}`;
+    item.setAttribute("type", "radio");
+    item.setAttribute("name", `${idPrefix}-preset`);
+    item.setAttribute("label", preset.label);
+    item.setAttribute("data-ag-preset", preset.id);
+    item.addEventListener("command", () => AeroGrisManager.applyPreset(preset.id));
+    popup.appendChild(item);
+  }
+
+  popup.appendChild(doc.createXULElement("menuseparator"));
+
+  for (const [modeVal, modeLabel] of [
+    ["dark", "Dark — Studio Glass"],
+    ["light", "Light — Frosted Alabaster"],
+  ]) {
+    const item = doc.createXULElement("menuitem");
+    item.id = `${idPrefix}-mode-${modeVal}`;
+    item.setAttribute("type", "radio");
+    item.setAttribute("name", `${idPrefix}-mode`);
+    item.setAttribute("label", modeLabel);
+    item.setAttribute("data-ag-mode", modeVal);
+    item.addEventListener("command", () => AeroGrisManager.setPref("mode", modeVal));
+    popup.appendChild(item);
+  }
+
+  const fxMenu = doc.createXULElement("menu");
+  fxMenu.id = `${idPrefix}-fx-menu`;
+  fxMenu.setAttribute("label", "Header Effect");
+  const fxPopup = doc.createXULElement("menupopup");
+  for (const [fxVal, fxLabel] of EFFECT_MENU_ITEMS) {
+    const item = doc.createXULElement("menuitem");
+    item.id = `${idPrefix}-fx-${fxVal}`;
+    item.setAttribute("type", "radio");
+    item.setAttribute("name", `${idPrefix}-fx`);
+    item.setAttribute("label", fxLabel);
+    item.setAttribute("data-ag-fx", fxVal);
+    item.addEventListener("command", () => AeroGrisManager.setPref("effect", fxVal));
+    fxPopup.appendChild(item);
+  }
+  fxMenu.appendChild(fxPopup);
+  popup.appendChild(fxMenu);
+
+  popup.appendChild(doc.createXULElement("menuseparator"));
+
+  const settingsItem = doc.createXULElement("menuitem");
+  settingsItem.id = `${idPrefix}-open-settings`;
+  settingsItem.setAttribute("label", "AeroGris Settings\u2026");
+  settingsItem.addEventListener("command", () => AeroGrisManager.openSettings());
+  popup.appendChild(settingsItem);
+
+  popup.addEventListener("popupshowing", () => {
+    const cfg = getConfig();
+    const activePreset = getActivePresetId(cfg);
+    for (const el of popup.querySelectorAll("menuitem[data-ag-preset]")) {
+      setRadioChecked(el, el.getAttribute("data-ag-preset") === activePreset);
+    }
+    for (const el of popup.querySelectorAll("menuitem[data-ag-mode]")) {
+      setRadioChecked(el, el.getAttribute("data-ag-mode") === cfg.mode);
+    }
+    for (const el of fxPopup.querySelectorAll("menuitem[data-ag-fx]")) {
+      setRadioChecked(el, el.getAttribute("data-ag-fx") === cfg.effect);
+    }
+  });
+
+  return popup;
+}
+
+function injectWindowUI(win) {
+  const doc = win && win.document;
+  if (!doc || !doc.createXULElement || !extensionRootURI) {
+    return;
+  }
+
+  // 1. View -> AeroGris Style
+  const viewPopup = doc.getElementById("menu_viewPopup");
+  if (viewPopup && !doc.getElementById("aerogris-view-menu")) {
+    const sep = doc.createXULElement("menuseparator");
+    sep.id = "aerogris-view-sep";
+    const menu = doc.createXULElement("menu");
+    menu.id = "aerogris-view-menu";
+    menu.setAttribute("label", "AeroGris Style");
+    menu.appendChild(buildStylePopup(doc, "aerogris-view"));
+    viewPopup.appendChild(sep);
+    viewPopup.appendChild(menu);
+  }
+
+  // 2. Compact prism menu button on #zotero-tabs-toolbar (visible in Library & Reader)
+  const tabsToolbar = doc.getElementById("zotero-tabs-toolbar");
+  if (tabsToolbar && !doc.getElementById("aerogris-style-button")) {
+    const btn = doc.createXULElement("toolbarbutton");
+    btn.id = "aerogris-style-button";
+    btn.className = "zotero-tb-button";
+    btn.setAttribute("type", "menu");
+    btn.setAttribute("tooltiptext", "AeroGris Style");
+    btn.setAttribute("aria-label", "AeroGris Style");
+    btn.style.listStyleImage = `url("${extensionRootURI}chrome/icons/aerogris.svg")`;
+    btn.appendChild(buildStylePopup(doc, "aerogris-tb"));
+
+    const tabsMenuBtn = doc.getElementById("zotero-toolbar-tabs-menu");
+    if (tabsMenuBtn && tabsMenuBtn.parentNode === tabsToolbar) {
+      tabsToolbar.insertBefore(btn, tabsMenuBtn);
+    } else {
+      tabsToolbar.appendChild(btn);
+    }
+  }
+}
+
+function removeWindowUI(win) {
+  const doc = win && win.document;
+  if (!doc) {
+    return;
+  }
+  for (const id of ["aerogris-view-sep", "aerogris-view-menu", "aerogris-style-button"]) {
+    const el = doc.getElementById(id);
+    if (el) {
+      el.remove();
+    }
+  }
+}
+
 const AeroGrisManager = {
   DEFAULTS,
+  PRESETS,
   getConfig,
+  getActivePresetId,
   getTokens() {
     return tokensBundle;
   },
@@ -314,9 +529,38 @@ const AeroGrisManager = {
       Services.prefs.setStringPref(full, String(value));
     }
   },
+  applyPreset(presetId) {
+    const preset = PRESETS.find((p) => p.id === presetId);
+    if (!preset) {
+      return false;
+    }
+    batching = true;
+    try {
+      for (const [k, v] of Object.entries(preset.cfg)) {
+        this.setPref(k, v);
+      }
+    } finally {
+      batching = false;
+    }
+    applyTheme();
+    return true;
+  },
   resetDefaults() {
-    for (const [k, v] of Object.entries(DEFAULTS)) {
-      this.setPref(k, v);
+    batching = true;
+    try {
+      for (const [k, v] of Object.entries(DEFAULTS)) {
+        this.setPref(k, v);
+      }
+    } finally {
+      batching = false;
+    }
+    applyTheme();
+  },
+  openSettings() {
+    try {
+      Zotero.Utilities.Internal.openPreferences("aerogris-prefpane");
+    } catch (e) {
+      log("openSettings failed: " + e);
     }
   },
   applyTheme,
@@ -328,6 +572,7 @@ function install() {
 
 async function startup({ id, version, resourceURI, rootURI = resourceURI.spec }) {
   log(`starting v${version}`);
+  extensionRootURI = rootURI;
   ensureDefaultPrefs();
 
   const aomStartup = Cc["@mozilla.org/addons/addon-manager-startup;1"].getService(
@@ -351,9 +596,15 @@ async function startup({ id, version, resourceURI, rootURI = resourceURI.spec })
   Zotero.AeroGris = AeroGrisManager;
   applyTheme();
 
+  for (const win of Services.wm.getEnumerator(null)) {
+    injectWindowUI(win);
+  }
+
   prefObserver = {
     observe() {
-      applyTheme();
+      if (!batching) {
+        applyTheme();
+      }
     },
   };
   Services.prefs.addObserver(PREF_PREFIX, prefObserver);
@@ -372,9 +623,11 @@ async function startup({ id, version, resourceURI, rootURI = resourceURI.spec })
 
 function onMainWindowLoad({ window }) {
   applyWindowAttrs(window, getConfig());
+  injectWindowUI(window);
 }
 
 function onMainWindowUnload({ window }) {
+  removeWindowUI(window);
   clearWindowAttrs(window);
 }
 
@@ -386,6 +639,11 @@ function shutdown(_data, reason) {
       Services.prefs.removeObserver(PREF_PREFIX, prefObserver);
     } catch (_) {}
     prefObserver = null;
+  }
+
+  for (const win of Services.wm.getEnumerator(null)) {
+    removeWindowUI(win);
+    clearWindowAttrs(win);
   }
 
   if (sss) {
@@ -400,10 +658,6 @@ function shutdown(_data, reason) {
     sss = null;
   }
 
-  for (const win of Services.wm.getEnumerator(null)) {
-    clearWindowAttrs(win);
-  }
-
   if (chromeHandle) {
     chromeHandle.destruct();
     chromeHandle = null;
@@ -411,6 +665,7 @@ function shutdown(_data, reason) {
 
   registeredPaneId = null;
   tokensBundle = null;
+  extensionRootURI = null;
 
   if (reason !== APP_SHUTDOWN_REASON) {
     try {

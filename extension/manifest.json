@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "AeroGris Theme",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Token-First AeroGris & AeroGris Sol Studio Glass theme for Zotero 11 with live Settings",
   "author": "Bernardo",
   "icons": {

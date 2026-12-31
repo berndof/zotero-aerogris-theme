@@ -4,6 +4,16 @@
       "updates": [
         {
           "version": "3.0.0",
+          "update_link": "https://github.com/berndof/zotero-aerogris-theme/releases/download/v3.0.0/aerogris@berndof.dev.xpi",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "7.0",
+              "strict_max_version": "11.*"
+            }
+          }
+        },
+        {
+          "version": "3.1.0",
           "update_link": "https://github.com/berndof/zotero-aerogris-theme/releases/latest/download/aerogris@berndof.dev.xpi",
           "applications": {
             "zotero": {

@@ -211,6 +211,32 @@ library-view,
   background-color: var(--ag-ui-border-sep) !important;
 }
 
+/* AeroGris Style quick menu button on tab bar */
+#aerogris-style-button {
+  min-width: 28px !important;
+  padding-inline: 5px !important;
+  margin-inline: 2px !important;
+  appearance: none !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+#aerogris-style-button:hover,
+#aerogris-style-button[open="true"] {
+  background-color: var(--ag-ui-hover-bg) !important;
+  border-color: var(--ag-ui-border-subtle) !important;
+}
+
+#aerogris-style-button .toolbarbutton-icon {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+#aerogris-style-button .toolbarbutton-menu-dropmarker {
+  display: none !important;
+}
+
 /* Toolbar buttons — crisp glass hover & accent active state */
 :is(#zotero-items-toolbar, .zotero-items-toolbar) toolbarbutton,
 :is(#zotero-collections-toolbar, .zotero-collections-toolbar) toolbarbutton,

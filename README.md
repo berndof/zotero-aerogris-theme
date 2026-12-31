@@ -1,11 +1,21 @@
 # zotero-aerogris-theme
 
-Token-First **AeroGris** (`#496785` / `#769cc2` slate-blue) & **AeroGris Sol** (`#874864` / `#c484a1` plum-burgundy) Studio Glass theme for **Zotero 11** (Gecko 153 ESR), packaged as a native bootstrap `.xpi` extension with live settings in **Edit → Settings → AeroGris**.
+Token-First **AeroGris** (`#496785` / `#769cc2` slate-blue) & **AeroGris Sol** (`#874864` / `#c484a1` plum-burgundy) Studio Glass theme for **Zotero 11** (Gecko 153 ESR), packaged as a native bootstrap `.xpi` extension with a live **AeroGris Style** menu and **Edit → Settings → AeroGris**.
 
 Matches `aerogris-theme`, `firefox-aerogris-theme`, `agy-aerogris-theme`, and `ytmusic-aerogris-theme`.
 
-## Live Settings (`Edit → Settings → AeroGris`)
-Changes apply immediately without restarting Zotero:
+## Quick Style Menu & 1-Click Presets
+Switch styles instantly from any Library or Reader tab via the **prism button on the tab bar**, **View → AeroGris Style**, or **Edit → Settings → AeroGris**:
+- **Sol Obsidian** (Dark · Obsidian Caustics · 4px · 52%)
+- **Sol Aurora** (Dark · Fluted Aurora · 4px · 48%)
+- **Sol Traces** (Dark · Optical Traces · 4px · 50%)
+- **Sol Alabaster** (Light Frosted Alabaster · 4px · 58%)
+- **Slate Studio** (Dark · Slate-Blue · Obsidian Caustics · 4px · 52%)
+- **Slate Alabaster** (Light Frosted Alabaster · Slate-Blue · 4px · 58%)
+- **Eco Sharp (0% CPU)** (Dark · Static Glass · 0px · 68%)
+
+## Fine-Tuning (`Edit → Settings → AeroGris`)
+Changes apply immediately without restarting Zotero and stay synced across the quick menu and Settings pane:
 - **Palette:** `AeroGris Sol` / `AeroGris Slate`
 - **Appearance Mode:** `Dark — Oxygen Studio Glass` / `Light — Frosted Alabaster`
 - **Header Optical Effect:** `Obsidian Caustics`, `Fluted Aurora`, `Optical Traces`, `Static Glass (0% CPU)`, `None`
@@ -27,4 +37,4 @@ make revert        # remove .xpi and any legacy CSS / managed user.js block
 make apply-legacy  # optional fallback: install manual userChrome.css / userContent.css
 ```
 
-Restart Zotero once after `make install` so the bootstrap extension activates; subsequent changes in **Edit → Settings → AeroGris** apply live.
+Restart Zotero once after `make install` so the bootstrap extension activates; subsequent style switches apply live.
