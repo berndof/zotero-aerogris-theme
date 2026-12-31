@@ -1,4 +1,4 @@
-.PHONY: build check apply revert status
+.PHONY: build check install apply apply-legacy revert status
 
 build:
 	python3 scripts/build.py
@@ -6,8 +6,13 @@ build:
 check:
 	python3 scripts/check.py
 
-apply: build
+install: build
 	python3 scripts/apply.py
+
+apply: install
+
+apply-legacy: build
+	python3 scripts/apply.py --legacy-css
 
 revert:
 	python3 scripts/apply.py --revert

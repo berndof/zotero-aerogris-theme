@@ -4,82 +4,74 @@
 window,
 dialog,
 #main-window {
-  /* Core Zotero surface tokens -> AeroGris Studio Glass (Dark) */
-  --color-background: var(--ag-plasma-dialog-deep) !important;
-  --color-background30: rgba(22, 26, 33, 0.30) !important;
-  --color-background50: rgba(22, 26, 33, 0.50) !important;
-  --color-background70: rgba(22, 26, 33, 0.70) !important;
+  /* Semantic AeroGris UI tokens (Dark Oxygen Studio Glass defaults; overridden live in Light Frosted Alabaster) */
+  --ag-ui-surface-root: var(--ag-plasma-surface-deep);
+  --ag-ui-sidepane-grad: linear-gradient(180deg, #1c222b 0%, #171c23 100%);
+  --ag-ui-items-bg: var(--ag-plasma-dialog-deep);
+  --ag-ui-itempane-grad: linear-gradient(180deg, #1c222b 0%, #171b23 100%);
+  --ag-ui-sidenav-bg: #14181f;
+  --ag-ui-table-header-grad: linear-gradient(
+    180deg,
+    var(--ag-plasma-surface-upper) 0%,
+    var(--ag-plasma-surface-mid) 100%
+  );
+  --ag-ui-table-header-fg: #c2cbd6;
+  --ag-ui-item-header-grad: linear-gradient(
+    180deg,
+    rgba(42, 49, 61, 0.85) 0%,
+    rgba(25, 30, 38, 0.96) 100%
+  );
+  --ag-ui-section-title-fg: #d5dce6;
+  --ag-ui-titlebar-veil: rgba(16, 20, 26, 0.20);
 
-  --color-sidepane: var(--ag-plasma-surface-mid) !important;
-  --color-tabbar: var(--ag-plasma-surface-deep) !important;
-  --color-toolbar: var(--ag-plasma-surface-upper) !important;
-  --color-button: var(--ag-plasma-surface-bottom) !important;
-  --color-control: var(--ag-plasma-surface-deep) !important;
-  --color-menu: rgba(29, 34, 42, 0.96) !important;
-  --color-menu-opaque: var(--ag-plasma-dialog-mid) !important;
+  --ag-ui-outer-border: var(--ag-plasma-border-outer);
+  --ag-ui-border-subtle: rgba(157, 180, 207, 0.16);
+  --ag-ui-border-faint: rgba(157, 180, 207, 0.10);
+  --ag-ui-border-sep: rgba(157, 180, 207, 0.18);
+  --ag-ui-border-hover: rgba(157, 180, 207, 0.28);
+  --ag-ui-rim-top: rgba(157, 180, 207, 0.22);
+  --ag-ui-rim-panel: rgba(157, 180, 207, 0.28);
+  --ag-ui-rim-soft: rgba(157, 180, 207, 0.14);
+  --ag-ui-rim-faint: rgba(157, 180, 207, 0.10);
 
-  --color-border: rgba(157, 180, 207, 0.16) !important;
-  --color-border50: rgba(157, 180, 207, 0.09) !important;
-  --color-panedivider: var(--ag-plasma-border-outer) !important;
+  --ag-ui-hover-bg: rgba(157, 180, 207, 0.16);
+  --ag-ui-row-hover-bg: rgba(157, 180, 207, 0.09);
+  --ag-ui-zebra-bg: rgba(157, 180, 207, 0.035);
+  --ag-ui-search-bg: rgba(14, 18, 24, 0.64);
+  --ag-ui-search-focus-bg: rgba(18, 22, 29, 0.94);
+  --ag-ui-input-bg: rgba(14, 18, 24, 0.84);
+  --ag-ui-tag-bg: rgba(35, 42, 53, 0.54);
+  --ag-ui-tag-filter-bg: rgba(16, 20, 26, 0.50);
+  --ag-ui-btn-grad: linear-gradient(
+    180deg,
+    rgba(48, 56, 68, 0.88) 0%,
+    rgba(31, 37, 46, 0.94) 100%
+  );
+  --ag-ui-btn-hover-grad: linear-gradient(
+    180deg,
+    rgba(60, 70, 84, 0.92) 0%,
+    rgba(39, 46, 57, 0.96) 100%
+  );
+  --ag-ui-unfocused-sel-bg: color-mix(in srgb, var(--ag-accent) 36%, var(--ag-plasma-surface-bottom));
+  --ag-ui-unfocused-sel-fg: var(--ag-text-bright);
+  --ag-ui-unfocused-sel-ring: rgba(14, 17, 22, 0.72);
+  --ag-ui-menu-open-bg: color-mix(in srgb, var(--ag-accent) 44%, rgba(27, 32, 40, 0.72));
+  --ag-ui-sidenav-hl-bg: color-mix(in srgb, var(--ag-accent) 34%, rgba(35, 42, 53, 0.6));
+  --ag-ui-menu-bg: rgba(29, 34, 42, 0.96);
+  --ag-ui-menu-opaque: var(--ag-plasma-dialog-mid);
 
-  /* Zebra stripes & subtle mixes */
-  --color-stripe: rgba(157, 180, 207, 0.04) !important;
-  --color-stripe-on-background: #1a1f27 !important;
-  --color-quinary-on-background: #202630 !important;
-  --color-quarternary-on-background: #28303c !important;
-  --color-quinary-on-sidepane: #232a35 !important;
-  --color-quarternary-on-sidepane: #2d3543 !important;
+  --ag-ui-scrollbar-thumb: rgba(139, 154, 176, 0.34);
+  --ag-ui-scrollbar-hover: rgba(157, 180, 207, 0.56);
 
-  /* Scrollbars */
-  --color-scrollbar: rgba(139, 154, 176, 0.34) !important;
-  --color-scrollbar-hover: rgba(157, 180, 207, 0.56) !important;
-  --color-scrollbar-background: transparent !important;
+  --ag-ui-text: var(--ag-text);
+  --ag-ui-text-bright: var(--ag-text-bright);
+  --ag-ui-text-muted: var(--ag-text-muted);
+  --ag-ui-text-tertiary: rgba(166, 172, 180, 0.58);
+  --ag-ui-capsule-fg: #f4f7fa;
 
-  /* Text / foreground hierarchy */
-  --fill-primary: var(--ag-text) !important;
-  --fill-secondary: var(--ag-text-muted) !important;
-  --fill-tertiary: rgba(166, 172, 180, 0.58) !important;
-  --fill-quarternary: rgba(157, 180, 207, 0.14) !important;
-  --fill-quinary: rgba(157, 180, 207, 0.08) !important;
-  --fill-senary: rgba(157, 180, 207, 0.04) !important;
-
-  /* AeroGris Sol accent overrides (replaces GTK SelectedItem slate-blue) */
-  --color-accent: var(--ag-accent) !important;
-  --color-accent-text: var(--ag-text-bright) !important;
-  --accent-blue: var(--ag-link) !important;
-  --accent-blue10: color-mix(in srgb, var(--ag-accent) 28%, transparent) !important;
-  --accent-blue30: color-mix(in srgb, var(--ag-accent) 46%, transparent) !important;
-  --accent-blue50: color-mix(in srgb, var(--ag-accent) 68%, transparent) !important;
-  --accent-green: var(--ag-positive) !important;
-  --accent-gold: var(--ag-neutral) !important;
-  --accent-orange: var(--ag-ubuntu-terracotta) !important;
-  --accent-red: var(--ag-negative) !important;
-  --accent-teal: #5f9ea8 !important;
-  --accent-white: var(--ag-text-bright) !important;
-
-  --color-invalid: #e07b77 !important;
-  --color-invalid-background: #3a1f22 !important;
-
-  /* Derived Zotero material tokens */
-  --material-background: var(--color-background) !important;
-  --material-background50: var(--color-background50) !important;
-  --material-background70: var(--color-background70) !important;
-  --material-button: var(--color-button) !important;
-  --material-control: var(--color-control) !important;
-  --material-menu: var(--color-menu) !important;
-  --material-sidepane: var(--color-sidepane) !important;
-  --material-tabbar: var(--color-tabbar) !important;
-  --material-toolbar: var(--color-toolbar) !important;
-  --material-panedivider: 1px solid var(--ag-plasma-border-outer) !important;
-  --material-border: 1px solid rgba(157, 180, 207, 0.16) !important;
-  --material-border50: 1px solid rgba(157, 180, 207, 0.09) !important;
-  --material-border-quinary: 1px solid rgba(157, 180, 207, 0.08) !important;
-  --material-border-quarternary: 1px solid rgba(157, 180, 207, 0.14) !important;
-
-  /* Focus ring & form background */
-  --color-focus-border: var(--ag-link) !important;
-  --color-focus-outer-border: color-mix(in srgb, var(--ag-accent) 44%, transparent) !important;
-  --color-form-element-base-background: var(--ag-plasma-surface-deep) !important;
+  --ag-ui-shadow-inset-sm: inset 0 1px 2px rgba(6, 8, 12, 0.42);
+  --ag-ui-shadow-preview: 0 4px 14px rgba(6, 8, 12, 0.42);
+  --ag-ui-shadow-tooltip: 0 6px 16px rgba(6, 8, 12, 0.50);
 
   /* AeroGris Oxygen Studio Glass reusable gradients & bevels */
   --ag-zotero-bar-grad: linear-gradient(
@@ -116,8 +108,85 @@ dialog,
     var(--ag-plasma-dialog-deep) 84%,
     var(--ag-plasma-dialog-bottom) 100%
   );
-  --ag-zotero-specular: inset 0 1px 0 rgba(157, 180, 207, 0.22);
-  --ag-zotero-specular-rose: inset 0 1px 0 rgba(191, 140, 162, 0.30);
+  --ag-zotero-specular: inset 0 1px 0 var(--ag-ui-rim-top);
+  --ag-zotero-specular-rose: inset 0 1px 0 color-mix(in srgb, var(--ag-title-active-rim) 44%, transparent);
   --ag-zotero-shadow-panel: 0 8px 24px rgba(6, 8, 12, 0.54);
   --ag-zotero-rim-top: rgba(157, 180, 207, 0.26);
+
+  /* Core Zotero surface tokens -> semantic AeroGris UI tokens */
+  --color-background: var(--ag-ui-items-bg) !important;
+  --color-background30: color-mix(in srgb, var(--ag-ui-items-bg) 30%, transparent) !important;
+  --color-background50: color-mix(in srgb, var(--ag-ui-items-bg) 50%, transparent) !important;
+  --color-background70: color-mix(in srgb, var(--ag-ui-items-bg) 70%, transparent) !important;
+
+  --color-sidepane: var(--ag-ui-surface-root) !important;
+  --color-tabbar: var(--ag-ui-surface-root) !important;
+  --color-toolbar: var(--ag-ui-surface-root) !important;
+  --color-button: var(--ag-plasma-surface-bottom) !important;
+  --color-control: var(--ag-ui-input-bg) !important;
+  --color-menu: var(--ag-ui-menu-bg) !important;
+  --color-menu-opaque: var(--ag-ui-menu-opaque) !important;
+
+  --color-border: var(--ag-ui-border-subtle) !important;
+  --color-border50: var(--ag-ui-border-faint) !important;
+  --color-panedivider: var(--ag-ui-outer-border) !important;
+
+  /* Zebra stripes & subtle mixes */
+  --color-stripe: var(--ag-ui-zebra-bg) !important;
+  --color-stripe-on-background: color-mix(in srgb, var(--ag-ui-items-bg) 94%, var(--ag-ui-text)) !important;
+  --color-quinary-on-background: color-mix(in srgb, var(--ag-ui-items-bg) 92%, var(--ag-ui-text)) !important;
+  --color-quarternary-on-background: color-mix(in srgb, var(--ag-ui-items-bg) 86%, var(--ag-ui-text)) !important;
+  --color-quinary-on-sidepane: color-mix(in srgb, var(--ag-ui-surface-root) 92%, var(--ag-ui-text)) !important;
+  --color-quarternary-on-sidepane: color-mix(in srgb, var(--ag-ui-surface-root) 86%, var(--ag-ui-text)) !important;
+
+  /* Scrollbars */
+  --color-scrollbar: var(--ag-ui-scrollbar-thumb) !important;
+  --color-scrollbar-hover: var(--ag-ui-scrollbar-hover) !important;
+  --color-scrollbar-background: transparent !important;
+
+  /* Text / foreground hierarchy */
+  --fill-primary: var(--ag-ui-text) !important;
+  --fill-secondary: var(--ag-ui-text-muted) !important;
+  --fill-tertiary: var(--ag-ui-text-tertiary) !important;
+  --fill-quarternary: var(--ag-ui-border-subtle) !important;
+  --fill-quinary: var(--ag-ui-row-hover-bg) !important;
+  --fill-senary: var(--ag-ui-zebra-bg) !important;
+
+  /* AeroGris accent overrides */
+  --color-accent: var(--ag-accent) !important;
+  --color-accent-text: var(--ag-ui-capsule-fg) !important;
+  --accent-blue: var(--ag-link) !important;
+  --accent-blue10: color-mix(in srgb, var(--ag-accent) 28%, transparent) !important;
+  --accent-blue30: color-mix(in srgb, var(--ag-accent) 46%, transparent) !important;
+  --accent-blue50: color-mix(in srgb, var(--ag-accent) 68%, transparent) !important;
+  --accent-green: var(--ag-positive) !important;
+  --accent-gold: var(--ag-neutral) !important;
+  --accent-orange: var(--ag-ubuntu-terracotta) !important;
+  --accent-red: var(--ag-negative) !important;
+  --accent-teal: #5f9ea8 !important;
+  --accent-white: var(--ag-ui-capsule-fg) !important;
+
+  --color-invalid: #e07b77 !important;
+  --color-invalid-background: #3a1f22 !important;
+
+  /* Derived Zotero material tokens */
+  --material-background: var(--color-background) !important;
+  --material-background50: var(--color-background50) !important;
+  --material-background70: var(--color-background70) !important;
+  --material-button: var(--color-button) !important;
+  --material-control: var(--color-control) !important;
+  --material-menu: var(--color-menu) !important;
+  --material-sidepane: var(--color-sidepane) !important;
+  --material-tabbar: var(--color-tabbar) !important;
+  --material-toolbar: var(--color-toolbar) !important;
+  --material-panedivider: 1px solid var(--ag-ui-outer-border) !important;
+  --material-border: 1px solid var(--ag-ui-border-subtle) !important;
+  --material-border50: 1px solid var(--ag-ui-border-faint) !important;
+  --material-border-quinary: 1px solid var(--ag-ui-border-faint) !important;
+  --material-border-quarternary: 1px solid var(--ag-ui-border-subtle) !important;
+
+  /* Focus ring & form background */
+  --color-focus-border: var(--ag-link) !important;
+  --color-focus-outer-border: color-mix(in srgb, var(--ag-accent) 44%, transparent) !important;
+  --color-form-element-base-background: var(--ag-ui-input-bg) !important;
 }

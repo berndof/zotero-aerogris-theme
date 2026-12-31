@@ -1,0 +1,63 @@
+<vbox id="aerogris-prefs-root" onload="AeroGrisPrefs.init();">
+  <html:div class="aerogris-preview" id="aerogris-preview">
+    <html:div class="aerogris-preview-swatch" id="aerogris-preview-swatch"></html:div>
+    <html:div class="aerogris-preview-meta">
+      <html:div class="aerogris-preview-title" id="aerogris-preview-title">AeroGris Sol</html:div>
+      <html:div class="aerogris-preview-sub" id="aerogris-preview-sub">Dark · Obsidian Caustics · 4px · 52%</html:div>
+    </html:div>
+  </html:div>
+
+  <groupbox>
+    <label><html:h2>Palette</html:h2></label>
+    <radiogroup id="aerogris-palette" orient="horizontal">
+      <radio value="aerogris-sol" label="AeroGris Sol"/>
+      <radio value="aerogris" label="AeroGris Slate"/>
+    </radiogroup>
+  </groupbox>
+
+  <groupbox>
+    <label><html:h2>Appearance Mode</html:h2></label>
+    <radiogroup id="aerogris-mode" orient="vertical">
+      <radio value="dark" label="Dark — Oxygen Studio Glass"/>
+      <radio value="light" label="Light — Frosted Alabaster"/>
+    </radiogroup>
+  </groupbox>
+
+  <groupbox>
+    <label><html:h2>Header Optical Effect</html:h2></label>
+    <hbox align="center" class="aerogris-row">
+      <label control="aerogris-effect" value="Effect:"/>
+      <menulist id="aerogris-effect" native="true" class="aerogris-menulist">
+        <menupopup>
+          <menuitem value="obsidian-caustics" label="Obsidian Caustics"/>
+          <menuitem value="fluted-aurora" label="Fluted Aurora"/>
+          <menuitem value="optical-traces" label="Optical Traces"/>
+          <menuitem value="static-glass" label="Static Glass (0% CPU)"/>
+          <menuitem value="none" label="None"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+  </groupbox>
+
+  <groupbox>
+    <label><html:h2>Corner Radius</html:h2></label>
+    <radiogroup id="aerogris-radius" orient="horizontal">
+      <radio value="4" label="4px (Smooth Studio Glass)"/>
+      <radio value="0" label="0px (Sharp Commonality 90°)"/>
+    </radiogroup>
+  </groupbox>
+
+  <groupbox>
+    <label><html:h2>Smoked-Glass Opacity</html:h2></label>
+    <html:div class="aerogris-slider-row">
+      <html:input id="aerogris-opacity" type="range" min="15" max="95" step="1" value="52"/>
+      <html:span id="aerogris-opacity-value" class="aerogris-slider-value">52%</html:span>
+    </html:div>
+  </groupbox>
+
+  <hbox align="center" class="aerogris-footer">
+    <label class="aerogris-note" value="Applies live without restart. PDF and EPUB pages are never modified."/>
+    <spacer flex="1"/>
+    <button id="aerogris-reset" label="Reset to Defaults" oncommand="AeroGrisPrefs.reset();"/>
+  </hbox>
+</vbox>

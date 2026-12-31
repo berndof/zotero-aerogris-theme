@@ -95,6 +95,27 @@ FALLBACK_PRESETS: dict[str, dict[str, Any]] = {
     },
 }
 
+EFFECT_ASSET_MAP: dict[tuple[str, bool, bool], tuple[str, str]] = {
+    ("obsidian-caustics", True, False): ("obsidian-caustics-sol.webp", "active.webp"),
+    ("obsidian-caustics", False, False): ("obsidian-caustics.webp", "active.webp"),
+    ("obsidian-caustics", True, True): ("alabaster-caustics-sol.webp", "active.webp"),
+    ("obsidian-caustics", False, True): ("alabaster-caustics.webp", "active.webp"),
+    ("fluted-aurora", True, False): ("fluted-aurora-sol.webp", "active.webp"),
+    ("fluted-aurora", False, False): ("fluted-aurora.webp", "active.webp"),
+    ("fluted-aurora", True, True): ("alabaster-flutes-sol.webp", "active.webp"),
+    ("fluted-aurora", False, True): ("alabaster-flutes.webp", "active.webp"),
+    ("optical-traces", True, False): ("optical-traces-sol.webp", "active.webp"),
+    ("optical-traces", False, False): ("optical-traces.webp", "active.webp"),
+    ("optical-traces", True, True): ("alabaster-moire-sol.webp", "active.webp"),
+    ("optical-traces", False, True): ("alabaster-moire.webp", "active.webp"),
+    ("static-glass", True, False): ("static-glass-sol.svg", "active.svg"),
+    ("static-glass", False, False): ("static-glass.svg", "active.svg"),
+    ("static-glass", True, True): ("static-glass-sol-dia.svg", "active.svg"),
+    ("static-glass", False, True): ("static-glass-dia.svg", "active.svg"),
+}
+
+VALID_EFFECTS = ("obsidian-caustics", "fluted-aurora", "optical-traces", "static-glass", "none")
+
 
 def deep_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
     out = dict(base)
@@ -130,22 +151,48 @@ def load_zotero_config() -> dict[str, Any]:
         return tomllib.load(fh)
 
 
-def resolve_effect_asset(effect: str) -> tuple[str | None, str | None]:
+def resolve_effect_asset(
+    effect: str,
+    slug: str = "aerogris-sol",
+    scheme: str = "dark",
+) -> tuple[str | None, str | None]:
     """Return (source filename in assets/effects, active filename in dist/effects)."""
-    mapping: dict[str, tuple[str, str]] = {
-        "obsidian-caustics": ("obsidian-caustics.webp", "active.webp"),
-        "static-glass": ("static-glass.svg", "active.svg"),
-    }
     if effect == "none":
         return None, None
-    if effect not in mapping:
+    if effect not in VALID_EFFECTS:
         raise ValueError(
-            f"Unknown theme effect {effect!r}; expected one of: {', '.join([*mapping, 'none'])}"
+            f"Unknown theme effect {effect!r}; expected one of: {', '.join(VALID_EFFECTS)}"
         )
-    return mapping[effect]
+    is_sol = slug == "aerogris-sol"
+    is_light = scheme == "light"
+    return EFFECT_ASSET_MAP[(effect, is_sol, is_light)]
 
 
-def generate_tokens_css(cfg: dict[str, Any] | None = None) -> str:
+def export_tokens_bundle() -> dict[str, dict[str, Any]]:
+    """Export resolved AeroGris and AeroGris Sol presets for the .xpi runtime."""
+    bundle: dict[str, dict[str, Any]] = {}
+    for slug in ("aerogris", "aerogris-sol"):
+        preset = load_preset_toml(slug)
+        is_sol = slug == "aerogris-sol"
+        bundle[slug] = {
+            "meta": {
+                "name": preset["meta"]["name"],
+                "slug": slug,
+                "version": preset["meta"]["version"],
+            },
+            "palette": dict(preset["palette"]),
+            "plasma": dict(preset["plasma"]),
+            "aurorae": dict(preset["aurorae"]),
+            "light_accent": "#7c3b58" if is_sol else "#3e5f80",
+            "light_link": "#733451" if is_sol else "#2f5375",
+        }
+    return bundle
+
+
+def generate_tokens_css(
+    cfg: dict[str, Any] | None = None,
+    use_active_alias: bool = True,
+) -> str:
     if cfg is None:
         cfg = load_zotero_config()
     theme_cfg = cfg.get("theme", {})
@@ -153,8 +200,9 @@ def generate_tokens_css(cfg: dict[str, Any] | None = None) -> str:
     radius_px = int(theme_cfg.get("radius_px", 4))
     scheme = theme_cfg.get("color_scheme", "dark")
     effect = theme_cfg.get("effect", "obsidian-caustics")
-    _, active_effect_file = resolve_effect_asset(effect)
-    header_image = f'url("effects/{active_effect_file}")' if active_effect_file else "none"
+    src_effect_file, active_effect_file = resolve_effect_asset(effect, slug=slug, scheme=scheme)
+    chosen_effect_file = active_effect_file if use_active_alias else src_effect_file
+    header_image = f'url("effects/{chosen_effect_file}")' if chosen_effect_file else "none"
 
     preset = load_preset_toml(slug)
     pal = preset["palette"]

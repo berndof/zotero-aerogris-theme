@@ -1,0 +1,19 @@
+{
+  "manifest_version": 2,
+  "name": "AeroGris Theme",
+  "version": "3.0.0",
+  "description": "Token-First AeroGris & AeroGris Sol Studio Glass theme for Zotero 11 with live Settings",
+  "author": "Bernardo",
+  "icons": {
+    "48": "chrome/icons/aerogris.svg",
+    "96": "chrome/icons/aerogris.svg"
+  },
+  "applications": {
+    "zotero": {
+      "id": "aerogris@berndof.dev",
+      "update_url": "https://raw.githubusercontent.com/berndof/zotero-aerogris-theme/main/updates.json",
+      "strict_min_version": "7.0",
+      "strict_max_version": "11.*"
+    }
+  }
+}

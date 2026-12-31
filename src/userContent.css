@@ -2,55 +2,80 @@
 
 @-moz-document url-prefix("resource://zotero/reader/"), url-prefix("chrome://zotero/content/preferences/") {
   :root {
-    --color-background: var(--ag-plasma-dialog-deep) !important;
-    --color-sidepane: var(--ag-plasma-surface-mid) !important;
-    --color-tabbar: var(--ag-plasma-surface-deep) !important;
-    --color-toolbar: var(--ag-plasma-surface-upper) !important;
-    --color-button: var(--ag-plasma-surface-bottom) !important;
-    --color-control: var(--ag-plasma-surface-deep) !important;
-    --color-menu: rgba(29, 34, 42, 0.96) !important;
-    --color-panedivider: var(--ag-plasma-border-outer) !important;
-    --color-border: rgba(157, 180, 207, 0.16) !important;
-    --color-border50: rgba(157, 180, 207, 0.09) !important;
-    --color-accent: var(--ag-accent) !important;
-    --accent-blue: var(--ag-link) !important;
-    --accent-blue10: color-mix(in srgb, var(--ag-accent) 28%, transparent) !important;
-    --accent-blue30: color-mix(in srgb, var(--ag-accent) 46%, transparent) !important;
-    --accent-blue50: color-mix(in srgb, var(--ag-accent) 68%, transparent) !important;
-    --fill-primary: var(--ag-text) !important;
-    --fill-secondary: var(--ag-text-muted) !important;
-    --fill-quarternary: rgba(157, 180, 207, 0.14) !important;
-    --fill-quinary: rgba(157, 180, 207, 0.08) !important;
-    --material-background: var(--color-background) !important;
-    --material-sidepane: var(--color-sidepane) !important;
-    --material-toolbar: var(--color-toolbar) !important;
-    --material-panedivider: 1px solid var(--ag-plasma-border-outer) !important;
-  }
-
-  /* Reader & preferences top toolbar — Oxygen smoked bar with specular rim */
-  .toolbar,
-  #toolbar {
-    background: linear-gradient(
+    --ag-ui-surface-root: var(--ag-plasma-surface-deep);
+    --ag-ui-items-bg: var(--ag-plasma-dialog-deep);
+    --ag-ui-sidepane-grad: linear-gradient(180deg, #1c222b 0%, #171c23 100%);
+    --ag-ui-outer-border: var(--ag-plasma-border-outer);
+    --ag-ui-border-subtle: rgba(157, 180, 207, 0.16);
+    --ag-ui-border-faint: rgba(157, 180, 207, 0.10);
+    --ag-ui-rim-top: rgba(157, 180, 207, 0.22);
+    --ag-ui-rim-soft: rgba(157, 180, 207, 0.16);
+    --ag-ui-rim-panel: rgba(157, 180, 207, 0.28);
+    --ag-ui-hover-bg: rgba(157, 180, 207, 0.16);
+    --ag-ui-row-hover-bg: rgba(157, 180, 207, 0.08);
+    --ag-ui-menu-bg: rgba(29, 34, 42, 0.96);
+    --ag-ui-text: var(--ag-text);
+    --ag-ui-text-bright: var(--ag-text-bright);
+    --ag-ui-text-muted: var(--ag-text-muted);
+    --ag-zotero-bar-grad: linear-gradient(
       180deg,
       var(--ag-plasma-surface-top) 0%,
       var(--ag-plasma-surface-upper) 26%,
       var(--ag-plasma-surface-mid) 78%,
       var(--ag-plasma-surface-bottom) 100%
-    ) !important;
-    border-bottom: 1px solid var(--ag-plasma-border-outer) !important;
-    box-shadow: inset 0 1px 0 rgba(157, 180, 207, 0.22) !important;
-    color: var(--ag-text) !important;
+    );
+    --ag-zotero-dialog-4stop: linear-gradient(
+      180deg,
+      var(--ag-plasma-dialog-top) 0%,
+      var(--ag-plasma-dialog-mid) 48%,
+      var(--ag-plasma-dialog-deep) 84%,
+      var(--ag-plasma-dialog-bottom) 100%
+    );
+    --ag-zotero-shadow-panel: 0 8px 24px rgba(6, 8, 12, 0.54);
+
+    --color-background: var(--ag-ui-items-bg) !important;
+    --color-sidepane: var(--ag-ui-surface-root) !important;
+    --color-tabbar: var(--ag-ui-surface-root) !important;
+    --color-toolbar: var(--ag-ui-surface-root) !important;
+    --color-button: var(--ag-plasma-surface-bottom) !important;
+    --color-control: var(--ag-ui-surface-root) !important;
+    --color-menu: var(--ag-ui-menu-bg) !important;
+    --color-panedivider: var(--ag-ui-outer-border) !important;
+    --color-border: var(--ag-ui-border-subtle) !important;
+    --color-border50: var(--ag-ui-border-faint) !important;
+    --color-accent: var(--ag-accent) !important;
+    --accent-blue: var(--ag-link) !important;
+    --accent-blue10: color-mix(in srgb, var(--ag-accent) 28%, transparent) !important;
+    --accent-blue30: color-mix(in srgb, var(--ag-accent) 46%, transparent) !important;
+    --accent-blue50: color-mix(in srgb, var(--ag-accent) 68%, transparent) !important;
+    --fill-primary: var(--ag-ui-text) !important;
+    --fill-secondary: var(--ag-ui-text-muted) !important;
+    --fill-quarternary: var(--ag-ui-border-subtle) !important;
+    --fill-quinary: var(--ag-ui-row-hover-bg) !important;
+    --material-background: var(--color-background) !important;
+    --material-sidepane: var(--color-sidepane) !important;
+    --material-toolbar: var(--color-toolbar) !important;
+    --material-panedivider: 1px solid var(--ag-ui-outer-border) !important;
+  }
+
+  /* Reader & preferences top toolbar — Oxygen glass bar with specular rim */
+  .toolbar,
+  #toolbar {
+    background: var(--ag-zotero-bar-grad) !important;
+    border-bottom: 1px solid var(--ag-ui-outer-border) !important;
+    box-shadow: inset 0 1px 0 var(--ag-ui-rim-top) !important;
+    color: var(--ag-ui-text) !important;
   }
 
   .toolbar .toolbar-button {
     border-radius: var(--ag-zotero-radius) !important;
-    color: var(--ag-text) !important;
+    color: var(--ag-ui-text) !important;
   }
 
   .toolbar .toolbar-button:hover {
-    background-color: rgba(157, 180, 207, 0.16) !important;
-    box-shadow: inset 0 1px 0 rgba(157, 180, 207, 0.16) !important;
-    color: var(--ag-text-bright) !important;
+    background-color: var(--ag-ui-hover-bg) !important;
+    box-shadow: inset 0 1px 0 var(--ag-ui-rim-soft) !important;
+    color: var(--ag-ui-text-bright) !important;
   }
 
   .toolbar .reading-progress .track {
@@ -59,26 +84,20 @@
 
   /* Floating Reader popups — 4-stop True Oxygen Studio Glass */
   .view-popup {
-    background: linear-gradient(
-      180deg,
-      var(--ag-plasma-dialog-top) 0%,
-      var(--ag-plasma-dialog-mid) 48%,
-      var(--ag-plasma-dialog-deep) 84%,
-      var(--ag-plasma-dialog-bottom) 100%
-    ) !important;
-    border: 1px solid var(--ag-plasma-border-outer) !important;
+    background: var(--ag-zotero-dialog-4stop) !important;
+    border: 1px solid var(--ag-ui-outer-border) !important;
     border-radius: var(--ag-zotero-panel-radius) !important;
     box-shadow:
-      inset 0 1px 0 rgba(157, 180, 207, 0.28),
-      0 8px 24px rgba(6, 8, 12, 0.54) !important;
-    color: var(--ag-text) !important;
+      inset 0 1px 0 var(--ag-ui-rim-panel),
+      var(--ag-zotero-shadow-panel) !important;
+    color: var(--ag-ui-text) !important;
   }
 
-  /* Reader sidebar — calm opaque smoked slate */
+  /* Reader sidebar — calm opaque glass surface */
   #sidebarContainer,
   .sidebar {
-    background: linear-gradient(180deg, #1c222b 0%, #171c23 100%) !important;
-    border-inline-end: 1px solid var(--ag-plasma-border-outer) !important;
-    color: var(--ag-text) !important;
+    background: var(--ag-ui-sidepane-grad) !important;
+    border-inline-end: 1px solid var(--ag-ui-outer-border) !important;
+    color: var(--ag-ui-text) !important;
   }
 }

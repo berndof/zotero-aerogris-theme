@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none">
+  <defs>
+    <linearGradient id="ag-prism-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c484a1"/>
+      <stop offset="55%" stop-color="#874864"/>
+      <stop offset="100%" stop-color="#4c2536"/>
+    </linearGradient>
+    <linearGradient id="ag-prism-side" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#616a78"/>
+      <stop offset="100%" stop-color="#1b2028"/>
+    </linearGradient>
+    <linearGradient id="ag-prism-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f4f7fa" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#8b9ab0" stop-opacity="0.28"/>
+    </linearGradient>
+  </defs>
+  <polygon points="12,2.2 21,7.3 12,12.4 3,7.3" fill="url(#ag-prism-top)" stroke="url(#ag-prism-rim)" stroke-width="0.9"/>
+  <polygon points="3,7.3 12,12.4 12,21.8 3,16.7" fill="url(#ag-prism-side)" stroke="#171a20" stroke-width="0.9"/>
+  <polygon points="21,7.3 12,12.4 12,21.8 21,16.7" fill="#232a35" stroke="#171a20" stroke-width="0.9"/>
+  <polyline points="3,7.3 12,12.4 21,7.3" stroke="url(#ag-prism-rim)" stroke-width="0.9" opacity="0.8"/>
+  <line x1="12" y1="12.4" x2="12" y2="21.8" stroke="#9db4cf" stroke-width="0.7" opacity="0.45"/>
+</svg>

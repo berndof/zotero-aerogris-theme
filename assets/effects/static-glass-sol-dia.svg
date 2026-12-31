@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="140" viewBox="0 0 1920 140" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sgl-base" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f4edf2"/>
+      <stop offset="50%" stop-color="#f3f6fa"/>
+      <stop offset="100%" stop-color="#f5ede8"/>
+    </linearGradient>
+    <linearGradient id="sgl-v" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#d5dde9" stop-opacity="0.28"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="140" fill="url(#sgl-base)"/>
+  <rect width="1920" height="140" fill="url(#sgl-v)"/>
+  <line x1="0" y1="0.75" x2="1920" y2="0.75" stroke="#ffffff" stroke-opacity="0.88" stroke-width="1.2"/>
+</svg>

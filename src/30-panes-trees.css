@@ -7,8 +7,8 @@
 :is(#zotero-tag-selector-container, .zotero-tag-selector-container),
 #zotero-tag-selector,
 :is(#zotero-tag-selector, .zotero-tag-selector) {
-  background: linear-gradient(180deg, #1c222b 0%, #171c23 100%) !important;
-  color: var(--ag-text) !important;
+  background: var(--ag-ui-sidepane-grad) !important;
+  color: var(--ag-ui-text) !important;
 }
 
 #zotero-items-pane,
@@ -16,8 +16,8 @@
 #zotero-items-pane-content,
 #zotero-items-tree,
 :is(#zotero-items-tree, .zotero-items-tree) {
-  background-color: var(--ag-plasma-dialog-deep) !important;
-  color: var(--ag-text) !important;
+  background-color: var(--ag-ui-items-bg) !important;
+  color: var(--ag-ui-text) !important;
 }
 
 #zotero-item-pane,
@@ -26,26 +26,22 @@
 .zotero-item-pane-content,
 #zotero-context-pane,
 #zotero-context-pane-inner {
-  background: linear-gradient(180deg, #1c222b 0%, #171b23 100%) !important;
-  color: var(--ag-text) !important;
+  background: var(--ag-ui-itempane-grad) !important;
+  color: var(--ag-ui-text) !important;
 }
 
-/* Column header in Items table — subtle Oxygen top specular bevel */
+/* Column header in Items table — subtle top specular bevel */
 .virtualized-table-header {
-  background: linear-gradient(
-    180deg,
-    var(--ag-plasma-surface-upper) 0%,
-    var(--ag-plasma-surface-mid) 100%
-  ) !important;
-  color: #c2cbd6 !important;
-  border-bottom: 1px solid var(--ag-plasma-border-outer) !important;
-  box-shadow: inset 0 1px 0 rgba(157, 180, 207, 0.16) !important;
+  background: var(--ag-ui-table-header-grad) !important;
+  color: var(--ag-ui-table-header-fg) !important;
+  border-bottom: 1px solid var(--ag-ui-outer-border) !important;
+  box-shadow: inset 0 1px 0 var(--ag-ui-rim-soft) !important;
   font-weight: 600;
 }
 
 /* Rows — smooth collections sidebar, subtle zebra striping ONLY in items table */
 .virtualized-table .row {
-  color: var(--ag-text) !important;
+  color: var(--ag-ui-text) !important;
   border-radius: var(--ag-zotero-radius);
 }
 
@@ -54,7 +50,7 @@
 }
 
 :is(#zotero-items-tree, .zotero-items-tree) .virtualized-table .row.odd:not(.selected):not(.library-header-row):not(.spacer-row) {
-  background-color: rgba(157, 180, 207, 0.035) !important;
+  background-color: var(--ag-ui-zebra-bg) !important;
 }
 
 :is(#zotero-items-tree, .zotero-items-tree) .virtualized-table .row.even:not(.selected) {
@@ -62,28 +58,28 @@
 }
 
 .virtualized-table .row:not(.selected):hover {
-  background-color: rgba(157, 180, 207, 0.09) !important;
+  background-color: var(--ag-ui-row-hover-bg) !important;
 }
 
-/* Selected rows — Full-3D AeroGris Sol Oxygen capsule (zero left-stripe slop) */
+/* Selected rows — Full-3D AeroGris Oxygen capsule (zero left-stripe slop) */
 .virtualized-table:focus-within .row.selected,
 tabs-menu-panel #zotero-tabs-menu-wrapper:focus-within #zotero-tabs-menu-list .row.selected {
   background: var(--ag-zotero-capsule-grad) !important;
-  color: var(--ag-text-bright) !important;
+  color: var(--ag-ui-capsule-fg) !important;
   box-shadow:
     inset 0 1px 0 var(--ag-title-active-rim),
     inset 0 -1px 0 var(--ag-title-active-groove),
-    0 0 0 1px var(--ag-plasma-border-outer) !important;
+    0 0 0 1px var(--ag-ui-outer-border) !important;
 }
 
-/* Unfocused selected row stays clearly legible in smoked plum-slate */
+/* Unfocused selected row stays clearly legible in both Dark and Light modes */
 .virtualized-table:not(:focus-within) .row.selected,
 tabs-menu-panel #zotero-tabs-menu-wrapper:not(:focus-within) #zotero-tabs-menu-list .row.selected {
-  background: color-mix(in srgb, var(--ag-accent) 36%, var(--ag-plasma-surface-bottom)) !important;
-  color: var(--ag-text-bright) !important;
+  background: var(--ag-ui-unfocused-sel-bg) !important;
+  color: var(--ag-ui-unfocused-sel-fg) !important;
   box-shadow:
     var(--ag-zotero-specular-rose),
-    0 0 0 1px rgba(14, 17, 22, 0.72) !important;
+    0 0 0 1px var(--ag-ui-unfocused-sel-ring) !important;
 }
 
 /* Crisp radius only on outer edges of contiguous selections */
@@ -104,39 +100,36 @@ tabs-menu-panel #zotero-tabs-menu-wrapper:not(:focus-within) #zotero-tabs-menu-l
   border-bottom-right-radius: var(--ag-zotero-radius) !important;
 }
 
-/* Right Item Pane Header — elevated smoked glass card top */
+/* Right Item Pane Header — elevated glass card top */
 item-pane-header,
 #zotero-item-pane-header {
-  background: linear-gradient(
-    180deg,
-    rgba(42, 49, 61, 0.85) 0%,
-    rgba(25, 30, 38, 0.96) 100%
-  ) !important;
-  border-bottom: 1px solid var(--ag-plasma-border-outer) !important;
+  background: var(--ag-ui-item-header-grad) !important;
+  border-top: 1px solid var(--ag-ui-outer-border) !important;
+  border-bottom: 1px solid var(--ag-ui-outer-border) !important;
   box-shadow: var(--ag-zotero-specular-rose) !important;
-  color: var(--ag-text-bright) !important;
+  color: var(--ag-ui-text-bright) !important;
 }
 
 item-pane-header .head-container .title-head .title {
-  color: var(--ag-text-bright) !important;
+  color: var(--ag-ui-text-bright) !important;
 }
 
 item-pane-header .head-container .title-head .creator-year {
-  color: var(--ag-text-muted) !important;
+  color: var(--ag-ui-text-muted) !important;
 }
 
 /* Collapsible sections — recessed Studio Glass cards */
 :is(#zotero-item-pane-content, .zotero-item-pane-content, #zotero-context-pane-inner) collapsible-section {
   background: var(--ag-zotero-card-grad) !important;
-  border: 1px solid rgba(157, 180, 207, 0.10) !important;
+  border: 1px solid var(--ag-ui-border-faint) !important;
   border-radius: var(--ag-zotero-radius) !important;
-  box-shadow: inset 0 1px 0 rgba(157, 180, 207, 0.10) !important;
+  box-shadow: inset 0 1px 0 var(--ag-ui-rim-faint) !important;
   margin: 5px 8px !important;
   padding: 6px 8px !important;
 }
 
 :is(#zotero-item-pane-content, .zotero-item-pane-content, #zotero-context-pane-inner) :not(:last-child) > collapsible-section {
-  border-bottom: 1px solid rgba(157, 180, 207, 0.10) !important;
+  border-bottom: 1px solid var(--ag-ui-border-faint) !important;
 }
 
 collapsible-section > .head {
@@ -146,11 +139,11 @@ collapsible-section > .head {
 }
 
 collapsible-section > .head:hover {
-  background-color: rgba(157, 180, 207, 0.08) !important;
+  background-color: var(--ag-ui-row-hover-bg) !important;
 }
 
 collapsible-section > .head .title-box .title {
-  color: #d5dce6 !important;
+  color: var(--ag-ui-section-title-fg) !important;
   letter-spacing: 0.01em;
 }
 
@@ -171,11 +164,11 @@ attachment-box .meta-row select {
   background-color: transparent !important;
   border-color: transparent !important;
   box-shadow: none !important;
-  color: var(--ag-text) !important;
+  color: var(--ag-ui-text) !important;
 }
 
 editable-text:hover {
-  background-color: rgba(157, 180, 207, 0.08) !important;
+  background-color: var(--ag-ui-row-hover-bg) !important;
 }
 
 editable-text:focus-within,
@@ -184,119 +177,113 @@ editable-text textarea:focus,
 item-pane-header input:focus,
 info-box .meta-row select:focus,
 info-box .meta-row menulist[open="true"] {
-  background-color: rgba(14, 18, 24, 0.86) !important;
+  background-color: var(--ag-ui-input-bg) !important;
   box-shadow: 0 0 0 1px var(--ag-link) !important;
-  color: var(--ag-text-bright) !important;
-}
-
-/* Info card top seam & subtle row readability */
-#zotero-item-pane-header,
-item-pane-header {
-  border-top: 1px solid var(--ag-plasma-border-outer) !important;
+  color: var(--ag-ui-text-bright) !important;
 }
 
 info-box #info-table .meta-row > :first-child {
-  color: var(--ag-text-muted) !important;
+  color: var(--ag-ui-text-muted) !important;
 }
 
-/* Item pane right sidenav — deeper smoked rail with glass icon buttons */
+/* Item pane right sidenav — deeper rail with glass icon buttons */
 item-pane-sidenav {
-  background: #14181f !important;
-  border-inline-start: 1px solid var(--ag-plasma-border-outer) !important;
+  background: var(--ag-ui-sidenav-bg) !important;
+  border-inline-start: 1px solid var(--ag-ui-outer-border) !important;
 }
 
 item-pane-sidenav.stacked {
   border-inline-start: none !important;
-  border-top: 1px solid var(--ag-plasma-border-outer) !important;
+  border-top: 1px solid var(--ag-ui-outer-border) !important;
 }
 
 item-pane-sidenav .btn {
   border-radius: var(--ag-zotero-radius) !important;
-  color: var(--ag-text-muted) !important;
+  color: var(--ag-ui-text-muted) !important;
   transition: background-color 110ms ease, color 110ms ease;
 }
 
 item-pane-sidenav .btn:hover {
-  background-color: rgba(157, 180, 207, 0.14) !important;
-  color: var(--ag-text-bright) !important;
+  background-color: var(--ag-ui-hover-bg) !important;
+  color: var(--ag-ui-text-bright) !important;
 }
 
 item-pane-sidenav .highlight {
   border-radius: var(--ag-zotero-radius) !important;
-  background-color: color-mix(in srgb, var(--ag-accent) 34%, rgba(35, 42, 53, 0.6)) !important;
+  background-color: var(--ag-ui-sidenav-hl-bg) !important;
   box-shadow: var(--ag-zotero-specular-rose) !important;
 }
 
 /* Attachment preview card polish */
 attachment-preview #preview {
   border-radius: var(--ag-zotero-radius) !important;
-  border: 1px solid rgba(157, 180, 207, 0.16) !important;
-  box-shadow: 0 4px 14px rgba(6, 8, 12, 0.42) !important;
+  border: 1px solid var(--ag-ui-border-subtle) !important;
+  box-shadow: var(--ag-ui-shadow-preview) !important;
 }
 
 /* Splitters — crisp 1px outer border seam */
 splitter {
   background-color: transparent !important;
-  border-color: var(--ag-plasma-border-outer) !important;
+  border-color: var(--ag-ui-outer-border) !important;
 }
 
 splitter[orient="horizontal"],
 #zotero-items-splitter,
 #zotero-context-splitter {
-  border-inline-start: 1px solid var(--ag-plasma-border-outer) !important;
+  border-inline-start: 1px solid var(--ag-ui-outer-border) !important;
 }
 
 splitter[orient="vertical"],
 #zotero-tag-selector-splitter {
-  border-top: 1px solid var(--ag-plasma-border-outer) !important;
+  border-top: 1px solid var(--ag-ui-outer-border) !important;
 }
 
 splitter:hover {
   background-color: color-mix(in srgb, var(--ag-accent) 45%, transparent) !important;
 }
 
-/* Tag selector container & smoked-glass tag pills */
+/* Tag selector container & glass tag pills */
 #zotero-tag-selector-container,
 :is(#zotero-tag-selector-container, .zotero-tag-selector-container) {
-  border-top: 1px solid var(--ag-plasma-border-outer) !important;
-  box-shadow: inset 0 1px 0 rgba(157, 180, 207, 0.10) !important;
+  border-top: 1px solid var(--ag-ui-outer-border) !important;
+  box-shadow: inset 0 1px 0 var(--ag-ui-rim-faint) !important;
 }
 
 .tag-selector-item {
-  background-color: rgba(35, 42, 53, 0.54);
+  background-color: var(--ag-ui-tag-bg);
   border: none !important;
-  box-shadow: inset 0 0 0 1px rgba(157, 180, 207, 0.12);
+  box-shadow: inset 0 0 0 1px var(--ag-ui-border-faint);
   border-radius: var(--ag-zotero-radius) !important;
-  color: var(--ag-text) !important;
+  color: var(--ag-ui-text) !important;
   transition: background-color 110ms ease, box-shadow 110ms ease;
 }
 
 .tag-selector-item:hover {
-  background-color: rgba(157, 180, 207, 0.16) !important;
-  box-shadow: inset 0 0 0 1px rgba(157, 180, 207, 0.24) !important;
-  color: var(--ag-text-bright) !important;
+  background-color: var(--ag-ui-hover-bg) !important;
+  box-shadow: inset 0 0 0 1px var(--ag-ui-border-hover) !important;
+  color: var(--ag-ui-text-bright) !important;
 }
 
 .tag-selector-item.selected:not(.colored) {
   background: var(--ag-zotero-capsule-grad) !important;
-  color: var(--ag-text-bright) !important;
+  color: var(--ag-ui-capsule-fg) !important;
   box-shadow:
     inset 0 1px 0 var(--ag-title-active-rim),
-    inset 0 0 0 1px var(--ag-plasma-border-outer) !important;
+    inset 0 0 0 1px var(--ag-ui-outer-border) !important;
 }
 
 .tag-selector-filter-container {
-  border-top: 1px solid var(--ag-plasma-border-outer) !important;
-  background-color: rgba(16, 20, 26, 0.50) !important;
+  border-top: 1px solid var(--ag-ui-outer-border) !important;
+  background-color: var(--ag-ui-tag-filter-bg) !important;
   padding: 4px 6px !important;
 }
 
 .tag-selector-filter-container .search input,
 .tag-selector-filter-container search-textbox {
-  background-color: rgba(14, 18, 24, 0.78) !important;
-  border: 1px solid rgba(157, 180, 207, 0.16) !important;
+  background-color: var(--ag-ui-input-bg) !important;
+  border: 1px solid var(--ag-ui-border-subtle) !important;
   border-radius: var(--ag-zotero-radius) !important;
-  color: var(--ag-text-bright) !important;
+  color: var(--ag-ui-text-bright) !important;
 }
 
 .tag-selector-actions {
@@ -304,13 +291,13 @@ splitter:hover {
   border: 1px solid transparent !important;
   box-shadow: none !important;
   border-radius: var(--ag-zotero-radius) !important;
-  color: var(--ag-text-muted) !important;
+  color: var(--ag-ui-text-muted) !important;
 }
 
 .tag-selector-actions:hover {
-  background-color: rgba(157, 180, 207, 0.14) !important;
-  border-color: rgba(157, 180, 207, 0.16) !important;
-  color: var(--ag-text-bright) !important;
+  background-color: var(--ag-ui-hover-bg) !important;
+  border-color: var(--ag-ui-border-subtle) !important;
+  color: var(--ag-ui-text-bright) !important;
 }
 
 /* Links & metadata fields in right pane */
@@ -321,5 +308,5 @@ a,
 
 a:hover,
 .text-link:hover {
-  color: var(--ag-text-bright) !important;
+  color: var(--ag-ui-text-bright) !important;
 }

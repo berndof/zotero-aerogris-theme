@@ -1,0 +1,87 @@
+/* AeroGris preference pane layout (inherits active AeroGris CSS variables) */
+
+#aerogris-prefs-root {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-inline-end: 6px;
+}
+
+.aerogris-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--ag-ui-border-subtle, rgba(157, 180, 207, 0.2));
+  background: var(--ag-zotero-card-grad, rgba(35, 42, 53, 0.55));
+  box-shadow: inset 0 1px 0 var(--ag-ui-rim-soft, rgba(157, 180, 207, 0.14));
+  margin-bottom: 4px;
+}
+
+.aerogris-preview-swatch {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 1px solid var(--ag-ui-outer-border, #0e1116);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.aerogris-preview-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.aerogris-preview-title {
+  font-size: 1.05em;
+  font-weight: 600;
+  color: var(--ag-ui-text-bright, inherit);
+}
+
+.aerogris-preview-sub {
+  font-size: 0.9em;
+  color: var(--ag-ui-text-muted, inherit);
+  opacity: 0.88;
+}
+
+.aerogris-row {
+  gap: 8px;
+}
+
+.aerogris-menulist {
+  min-width: 220px;
+}
+
+.aerogris-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 4px;
+}
+
+#aerogris-opacity {
+  flex: 1;
+  accent-color: var(--ag-accent, #874864);
+  cursor: pointer;
+}
+
+.aerogris-slider-value {
+  min-width: 42px;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ag-ui-text-bright, inherit);
+}
+
+.aerogris-footer {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ag-ui-border-faint, rgba(157, 180, 207, 0.12));
+  gap: 12px;
+}
+
+.aerogris-note {
+  font-size: 0.88em;
+  color: var(--ag-ui-text-muted, inherit);
+  opacity: 0.85;
+}
