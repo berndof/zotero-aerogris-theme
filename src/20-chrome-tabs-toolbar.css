@@ -1,0 +1,239 @@
+/* 20-chrome-tabs-toolbar.css — Optical Caustics Header, Menubar, Tab Bar, Toolbars, Search */
+
+/* Continuous obsidian-caustics backdrop anchored to the top chrome of #main-window */
+#main-window {
+  background-color: var(--ag-plasma-surface-deep) !important;
+  background-image: var(--ag-zotero-header-image) !important;
+  background-repeat: no-repeat !important;
+  background-position: center top !important;
+  background-size: 100% 120px !important;
+  color: var(--ag-text) !important;
+}
+
+/* Keep intermediate layout wrappers & empty tab strip transparent so the animated header flows seamlessly */
+#zotero-pane,
+#zotero-pane-stack,
+#zotero-pane-stack > hbox,
+#tabs-deck,
+library-view,
+#tab-bar-container,
+#tab-bar-container > div,
+.tab-bar-inner-container,
+.tab-bar-inner-container .tabs-wrapper,
+.tab-bar-inner-container .tabs,
+:is(#zotero-collections-pane, .zotero-collections-pane),
+:is(#zotero-layout-switcher, .zotero-layout-switcher),
+:is(#zotero-items-pane-container, .zotero-items-pane-container) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Menubar — subtle smoked veil over the top edge of the optical backdrop */
+#titlebar {
+  background: rgba(16, 20, 26, 0.20) !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  color: var(--ag-text) !important;
+}
+
+#toolbar-menubar,
+#main-menubar {
+  background: transparent !important;
+  border: none !important;
+  color: var(--ag-text) !important;
+}
+
+#main-menubar > menu {
+  color: var(--ag-text) !important;
+  border-radius: var(--ag-zotero-radius) !important;
+  padding: 2px 8px !important;
+  margin-block: 2px !important;
+  transition: background-color 110ms ease, color 110ms ease;
+}
+
+#main-menubar > menu:hover,
+#main-menubar > menu[_moz-menuactive="true"] {
+  background: var(--ag-zotero-smoked-hover) !important;
+  color: var(--ag-text-bright) !important;
+}
+
+#main-menubar > menu[open="true"] {
+  background: color-mix(in srgb, var(--ag-accent) 44%, rgba(27, 32, 40, 0.72)) !important;
+  color: var(--ag-text-bright) !important;
+  box-shadow: var(--ag-zotero-specular-rose) !important;
+}
+
+/* Tab strip — completely open to the animated caustics underneath */
+#zotero-title-bar,
+#zotero-tabs-toolbar {
+  background: transparent !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  color: var(--ag-text) !important;
+}
+
+.tab-bar-inner-container {
+  gap: 2px;
+  padding-inline: 4px;
+}
+
+.tab {
+  background: transparent !important;
+  color: var(--ag-text) !important;
+  border: none !important;
+  border-inline-end: 1px solid rgba(157, 180, 207, 0.10) !important;
+  border-radius: var(--ag-zotero-radius) var(--ag-zotero-radius) 0 0 !important;
+  margin-top: 3px !important;
+  transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+}
+
+.tab .tab-name {
+  color: inherit !important;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.tab:not(.selected):hover {
+  background: var(--ag-zotero-smoked-hover) !important;
+  color: var(--ag-text-bright) !important;
+}
+
+/* Selected tab connects seamlessly into the smoked-glass toolbar below */
+.tab.selected {
+  background: var(--ag-zotero-smoked-tab) !important;
+  color: var(--ag-text-bright) !important;
+  border: none !important;
+  box-shadow:
+    var(--ag-zotero-specular-rose),
+    inset 1px 0 0 rgba(157, 180, 207, 0.12),
+    inset -1px 0 0 rgba(157, 180, 207, 0.12) !important;
+}
+
+.tab.selected .tab-name {
+  color: var(--ag-text-bright) !important;
+  font-weight: 600;
+}
+
+.tab .tab-close {
+  border-radius: var(--ag-zotero-radius) !important;
+  color: var(--ag-text-muted) !important;
+}
+
+.tab .tab-close:hover {
+  background: rgba(196, 104, 100, 0.30) !important;
+  color: var(--ag-text-bright) !important;
+}
+
+.tab-bar-inner-container .tab-drop-indicator {
+  background: var(--ag-link) !important;
+}
+
+/* Library toolbars — single continuous smoked-glass shelf (no double-painting seam) */
+:is(#zotero-toolbar-collection-tree, .zotero-toolbar-collection-tree),
+:is(#zotero-toolbar-item-tree, .zotero-toolbar-item-tree),
+:is(#zotero-layout-switcher, .zotero-layout-switcher) .zotero-toolbar {
+  background: var(--ag-zotero-smoked-bar) !important;
+  border-bottom: 1px solid var(--ag-plasma-border-outer) !important;
+  box-shadow: inset 0 1px 0 rgba(157, 180, 207, 0.14) !important;
+  color: var(--ag-text) !important;
+}
+
+:is(#zotero-collections-toolbar, .zotero-collections-toolbar),
+:is(#zotero-items-toolbar, .zotero-items-toolbar) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--ag-text) !important;
+}
+
+#zotero-item-toolbar {
+  background: var(--ag-zotero-bar-grad) !important;
+  border-bottom: 1px solid var(--ag-plasma-border-outer) !important;
+  box-shadow: var(--ag-zotero-specular) !important;
+  color: var(--ag-text) !important;
+}
+
+/* Toolbar separator subtlety */
+.zotero-tb-separator {
+  background-color: rgba(157, 180, 207, 0.18) !important;
+}
+
+/* Toolbar buttons — crisp glass hover & plum active state */
+:is(#zotero-items-toolbar, .zotero-items-toolbar) toolbarbutton,
+:is(#zotero-collections-toolbar, .zotero-collections-toolbar) toolbarbutton,
+#zotero-tabs-toolbar toolbarbutton,
+#zotero-item-toolbar toolbarbutton,
+.zotero-tb-button {
+  border-radius: var(--ag-zotero-radius) !important;
+  border: 1px solid transparent !important;
+  color: var(--ag-text) !important;
+  fill: currentColor !important;
+  transition: background-color 110ms ease, border-color 110ms ease, color 110ms ease;
+}
+
+:is(#zotero-items-toolbar, .zotero-items-toolbar) toolbarbutton:not([disabled]):hover,
+:is(#zotero-collections-toolbar, .zotero-collections-toolbar) toolbarbutton:not([disabled]):hover,
+#zotero-tabs-toolbar toolbarbutton:not([disabled]):hover,
+#zotero-item-toolbar toolbarbutton:not([disabled]):hover,
+.zotero-tb-button:not([disabled]):hover {
+  background-color: rgba(157, 180, 207, 0.16) !important;
+  border-color: rgba(157, 180, 207, 0.16) !important;
+  box-shadow: inset 0 1px 0 rgba(157, 180, 207, 0.16) !important;
+  color: var(--ag-text-bright) !important;
+}
+
+:is(#zotero-items-toolbar, .zotero-items-toolbar) toolbarbutton:not([disabled]):active,
+:is(#zotero-collections-toolbar, .zotero-collections-toolbar) toolbarbutton:not([disabled]):active,
+#zotero-tabs-toolbar toolbarbutton:not([disabled]):active,
+:is(#zotero-items-toolbar, .zotero-items-toolbar) toolbarbutton[open="true"],
+:is(#zotero-collections-toolbar, .zotero-collections-toolbar) toolbarbutton[open="true"],
+#zotero-tabs-toolbar toolbarbutton[open="true"] {
+  background-color: color-mix(in srgb, var(--ag-accent) 40%, transparent) !important;
+  border-color: var(--ag-link) !important;
+  box-shadow: var(--ag-zotero-specular-rose) !important;
+  color: var(--ag-text-bright) !important;
+}
+
+/* Smoked-glass search bar */
+quick-search-textbox :is(search-textbox, query-textbox),
+search-textbox,
+#zotero-tb-search-textbox,
+#zotero-tb-collections-search {
+  background-color: rgba(14, 18, 24, 0.64) !important;
+  color: var(--ag-text) !important;
+  border: 1px solid rgba(157, 180, 207, 0.18) !important;
+  border-radius: var(--ag-zotero-radius) !important;
+  box-shadow: inset 0 1px 2px rgba(6, 8, 12, 0.42) !important;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+/* Keep search-bar inner icon/dropdown buttons seamless with the smoked input */
+quick-search-textbox button,
+quick-search-textbox #zotero-tb-search-advanced-button,
+#zotero-tb-search-dropmarker {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+quick-search-textbox :is(search-textbox, query-textbox):focus-within,
+search-textbox:focus-within,
+#zotero-tb-search-textbox:focus-within,
+#zotero-tb-collections-search:focus-within {
+  background-color: rgba(18, 22, 29, 0.94) !important;
+  border-color: var(--ag-link) !important;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ag-accent) 55%, transparent),
+    0 0 12px -2px color-mix(in srgb, var(--ag-accent) 48%, transparent) !important;
+}
+
+quick-search-textbox :is(search-textbox, query-textbox)::part(search-input),
+search-textbox::part(search-input) {
+  color: var(--ag-text-bright) !important;
+}
+
+quick-search-textbox :is(search-textbox, query-textbox)::part(search-sign),
+quick-search-textbox :is(search-textbox, query-textbox)::part(search-icon),
+search-textbox::part(search-icon) {
+  color: var(--ag-text-muted) !important;
+}

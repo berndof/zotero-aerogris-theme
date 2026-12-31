@@ -1,0 +1,6 @@
+dist/
+.verify/
+__pycache__/
+*.pyc
+*.xpi
+.DS_Store

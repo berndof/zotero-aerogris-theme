@@ -1,0 +1,84 @@
+/* userContent.css — Internal Zotero Reader & Settings chrome (PDF/EPUB pages untouched) */
+
+@-moz-document url-prefix("resource://zotero/reader/"), url-prefix("chrome://zotero/content/preferences/") {
+  :root {
+    --color-background: var(--ag-plasma-dialog-deep) !important;
+    --color-sidepane: var(--ag-plasma-surface-mid) !important;
+    --color-tabbar: var(--ag-plasma-surface-deep) !important;
+    --color-toolbar: var(--ag-plasma-surface-upper) !important;
+    --color-button: var(--ag-plasma-surface-bottom) !important;
+    --color-control: var(--ag-plasma-surface-deep) !important;
+    --color-menu: rgba(29, 34, 42, 0.96) !important;
+    --color-panedivider: var(--ag-plasma-border-outer) !important;
+    --color-border: rgba(157, 180, 207, 0.16) !important;
+    --color-border50: rgba(157, 180, 207, 0.09) !important;
+    --color-accent: var(--ag-accent) !important;
+    --accent-blue: var(--ag-link) !important;
+    --accent-blue10: color-mix(in srgb, var(--ag-accent) 28%, transparent) !important;
+    --accent-blue30: color-mix(in srgb, var(--ag-accent) 46%, transparent) !important;
+    --accent-blue50: color-mix(in srgb, var(--ag-accent) 68%, transparent) !important;
+    --fill-primary: var(--ag-text) !important;
+    --fill-secondary: var(--ag-text-muted) !important;
+    --fill-quarternary: rgba(157, 180, 207, 0.14) !important;
+    --fill-quinary: rgba(157, 180, 207, 0.08) !important;
+    --material-background: var(--color-background) !important;
+    --material-sidepane: var(--color-sidepane) !important;
+    --material-toolbar: var(--color-toolbar) !important;
+    --material-panedivider: 1px solid var(--ag-plasma-border-outer) !important;
+  }
+
+  /* Reader & preferences top toolbar — Oxygen smoked bar with specular rim */
+  .toolbar,
+  #toolbar {
+    background: linear-gradient(
+      180deg,
+      var(--ag-plasma-surface-top) 0%,
+      var(--ag-plasma-surface-upper) 26%,
+      var(--ag-plasma-surface-mid) 78%,
+      var(--ag-plasma-surface-bottom) 100%
+    ) !important;
+    border-bottom: 1px solid var(--ag-plasma-border-outer) !important;
+    box-shadow: inset 0 1px 0 rgba(157, 180, 207, 0.22) !important;
+    color: var(--ag-text) !important;
+  }
+
+  .toolbar .toolbar-button {
+    border-radius: var(--ag-zotero-radius) !important;
+    color: var(--ag-text) !important;
+  }
+
+  .toolbar .toolbar-button:hover {
+    background-color: rgba(157, 180, 207, 0.16) !important;
+    box-shadow: inset 0 1px 0 rgba(157, 180, 207, 0.16) !important;
+    color: var(--ag-text-bright) !important;
+  }
+
+  .toolbar .reading-progress .track {
+    background: var(--ag-link) !important;
+  }
+
+  /* Floating Reader popups — 4-stop True Oxygen Studio Glass */
+  .view-popup {
+    background: linear-gradient(
+      180deg,
+      var(--ag-plasma-dialog-top) 0%,
+      var(--ag-plasma-dialog-mid) 48%,
+      var(--ag-plasma-dialog-deep) 84%,
+      var(--ag-plasma-dialog-bottom) 100%
+    ) !important;
+    border: 1px solid var(--ag-plasma-border-outer) !important;
+    border-radius: var(--ag-zotero-panel-radius) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(157, 180, 207, 0.28),
+      0 8px 24px rgba(6, 8, 12, 0.54) !important;
+    color: var(--ag-text) !important;
+  }
+
+  /* Reader sidebar — calm opaque smoked slate */
+  #sidebarContainer,
+  .sidebar {
+    background: linear-gradient(180deg, #1c222b 0%, #171c23 100%) !important;
+    border-inline-end: 1px solid var(--ag-plasma-border-outer) !important;
+    color: var(--ag-text) !important;
+  }
+}

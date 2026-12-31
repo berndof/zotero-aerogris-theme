@@ -1,0 +1,8 @@
+[meta]
+version = "2.0.0"
+
+[theme]
+name = "aerogris-sol"   # "aerogris-sol" (plum/burgundy, matches Firefox & YT Music) | "aerogris" (slate-blue, matches KDE)
+radius_px = 4           # 4 (smooth) | 0 (strict 90-degree Commonality)
+color_scheme = "dark"   # "dark" | "light" | "auto"
+effect = "obsidian-caustics" # "obsidian-caustics" (animated WebP, matches Firefox) | "static-glass" (0% CPU SVG) | "none"

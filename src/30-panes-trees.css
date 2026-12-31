@@ -1,0 +1,325 @@
+/* 30-panes-trees.css — Static Reading-Calm Panes, Studio Glass Cards, Sidenav & Tag Pills */
+
+/* 3-Plane opaque reading-calm surfaces (zero motion in library/reading panes) */
+#zotero-collections-tree,
+:is(#zotero-collections-tree, .zotero-collections-tree),
+#zotero-tag-selector-container,
+:is(#zotero-tag-selector-container, .zotero-tag-selector-container),
+#zotero-tag-selector,
+:is(#zotero-tag-selector, .zotero-tag-selector) {
+  background: linear-gradient(180deg, #1c222b 0%, #171c23 100%) !important;
+  color: var(--ag-text) !important;
+}
+
+#zotero-items-pane,
+:is(#zotero-items-pane, .zotero-items-pane),
+#zotero-items-pane-content,
+#zotero-items-tree,
+:is(#zotero-items-tree, .zotero-items-tree) {
+  background-color: var(--ag-plasma-dialog-deep) !important;
+  color: var(--ag-text) !important;
+}
+
+#zotero-item-pane,
+:is(#zotero-item-pane, .zotero-item-pane),
+#zotero-item-pane-content,
+.zotero-item-pane-content,
+#zotero-context-pane,
+#zotero-context-pane-inner {
+  background: linear-gradient(180deg, #1c222b 0%, #171b23 100%) !important;
+  color: var(--ag-text) !important;
+}
+
+/* Column header in Items table — subtle Oxygen top specular bevel */
+.virtualized-table-header {
+  background: linear-gradient(
+    180deg,
+    var(--ag-plasma-surface-upper) 0%,
+    var(--ag-plasma-surface-mid) 100%
+  ) !important;
+  color: #c2cbd6 !important;
+  border-bottom: 1px solid var(--ag-plasma-border-outer) !important;
+  box-shadow: inset 0 1px 0 rgba(157, 180, 207, 0.16) !important;
+  font-weight: 600;
+}
+
+/* Rows — smooth collections sidebar, subtle zebra striping ONLY in items table */
+.virtualized-table .row {
+  color: var(--ag-text) !important;
+  border-radius: var(--ag-zotero-radius);
+}
+
+:is(#zotero-collections-tree, .zotero-collections-tree) .virtualized-table .row:not(.selected):not(:hover) {
+  background-color: transparent !important;
+}
+
+:is(#zotero-items-tree, .zotero-items-tree) .virtualized-table .row.odd:not(.selected):not(.library-header-row):not(.spacer-row) {
+  background-color: rgba(157, 180, 207, 0.035) !important;
+}
+
+:is(#zotero-items-tree, .zotero-items-tree) .virtualized-table .row.even:not(.selected) {
+  background-color: transparent !important;
+}
+
+.virtualized-table .row:not(.selected):hover {
+  background-color: rgba(157, 180, 207, 0.09) !important;
+}
+
+/* Selected rows — Full-3D AeroGris Sol Oxygen capsule (zero left-stripe slop) */
+.virtualized-table:focus-within .row.selected,
+tabs-menu-panel #zotero-tabs-menu-wrapper:focus-within #zotero-tabs-menu-list .row.selected {
+  background: var(--ag-zotero-capsule-grad) !important;
+  color: var(--ag-text-bright) !important;
+  box-shadow:
+    inset 0 1px 0 var(--ag-title-active-rim),
+    inset 0 -1px 0 var(--ag-title-active-groove),
+    0 0 0 1px var(--ag-plasma-border-outer) !important;
+}
+
+/* Unfocused selected row stays clearly legible in smoked plum-slate */
+.virtualized-table:not(:focus-within) .row.selected,
+tabs-menu-panel #zotero-tabs-menu-wrapper:not(:focus-within) #zotero-tabs-menu-list .row.selected {
+  background: color-mix(in srgb, var(--ag-accent) 36%, var(--ag-plasma-surface-bottom)) !important;
+  color: var(--ag-text-bright) !important;
+  box-shadow:
+    var(--ag-zotero-specular-rose),
+    0 0 0 1px rgba(14, 17, 22, 0.72) !important;
+}
+
+/* Crisp radius only on outer edges of contiguous selections */
+:is(#zotero-collections-tree, .zotero-collections-tree) .virtualized-table .row.selected,
+:is(#zotero-items-tree, .zotero-items-tree) .virtualized-table .row.selected {
+  border-radius: 0 !important;
+}
+
+:is(#zotero-collections-tree, .zotero-collections-tree) .virtualized-table .row.selected.first-selected,
+:is(#zotero-items-tree, .zotero-items-tree) .virtualized-table .row.selected.first-selected {
+  border-top-left-radius: var(--ag-zotero-radius) !important;
+  border-top-right-radius: var(--ag-zotero-radius) !important;
+}
+
+:is(#zotero-collections-tree, .zotero-collections-tree) .virtualized-table .row.selected.last-selected,
+:is(#zotero-items-tree, .zotero-items-tree) .virtualized-table .row.selected.last-selected {
+  border-bottom-left-radius: var(--ag-zotero-radius) !important;
+  border-bottom-right-radius: var(--ag-zotero-radius) !important;
+}
+
+/* Right Item Pane Header — elevated smoked glass card top */
+item-pane-header,
+#zotero-item-pane-header {
+  background: linear-gradient(
+    180deg,
+    rgba(42, 49, 61, 0.85) 0%,
+    rgba(25, 30, 38, 0.96) 100%
+  ) !important;
+  border-bottom: 1px solid var(--ag-plasma-border-outer) !important;
+  box-shadow: var(--ag-zotero-specular-rose) !important;
+  color: var(--ag-text-bright) !important;
+}
+
+item-pane-header .head-container .title-head .title {
+  color: var(--ag-text-bright) !important;
+}
+
+item-pane-header .head-container .title-head .creator-year {
+  color: var(--ag-text-muted) !important;
+}
+
+/* Collapsible sections — recessed Studio Glass cards */
+:is(#zotero-item-pane-content, .zotero-item-pane-content, #zotero-context-pane-inner) collapsible-section {
+  background: var(--ag-zotero-card-grad) !important;
+  border: 1px solid rgba(157, 180, 207, 0.10) !important;
+  border-radius: var(--ag-zotero-radius) !important;
+  box-shadow: inset 0 1px 0 rgba(157, 180, 207, 0.10) !important;
+  margin: 5px 8px !important;
+  padding: 6px 8px !important;
+}
+
+:is(#zotero-item-pane-content, .zotero-item-pane-content, #zotero-context-pane-inner) :not(:last-child) > collapsible-section {
+  border-bottom: 1px solid rgba(157, 180, 207, 0.10) !important;
+}
+
+collapsible-section > .head {
+  border-radius: var(--ag-zotero-radius) !important;
+  padding-inline: 2px !important;
+  transition: background-color 110ms ease;
+}
+
+collapsible-section > .head:hover {
+  background-color: rgba(157, 180, 207, 0.08) !important;
+}
+
+collapsible-section > .head .title-box .title {
+  color: #d5dce6 !important;
+  letter-spacing: 0.01em;
+}
+
+/* Editable metadata fields — clean text at rest, calm glass box on hover/focus */
+editable-text {
+  border-radius: var(--ag-zotero-radius) !important;
+  transition: background-color 110ms ease, box-shadow 110ms ease;
+}
+
+editable-text input,
+editable-text textarea,
+editable-text .input,
+item-pane-header input,
+info-box .meta-row select,
+info-box .meta-row menulist,
+attachment-box .meta-row input,
+attachment-box .meta-row select {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--ag-text) !important;
+}
+
+editable-text:hover {
+  background-color: rgba(157, 180, 207, 0.08) !important;
+}
+
+editable-text:focus-within,
+editable-text input:focus,
+editable-text textarea:focus,
+item-pane-header input:focus,
+info-box .meta-row select:focus,
+info-box .meta-row menulist[open="true"] {
+  background-color: rgba(14, 18, 24, 0.86) !important;
+  box-shadow: 0 0 0 1px var(--ag-link) !important;
+  color: var(--ag-text-bright) !important;
+}
+
+/* Info card top seam & subtle row readability */
+#zotero-item-pane-header,
+item-pane-header {
+  border-top: 1px solid var(--ag-plasma-border-outer) !important;
+}
+
+info-box #info-table .meta-row > :first-child {
+  color: var(--ag-text-muted) !important;
+}
+
+/* Item pane right sidenav — deeper smoked rail with glass icon buttons */
+item-pane-sidenav {
+  background: #14181f !important;
+  border-inline-start: 1px solid var(--ag-plasma-border-outer) !important;
+}
+
+item-pane-sidenav.stacked {
+  border-inline-start: none !important;
+  border-top: 1px solid var(--ag-plasma-border-outer) !important;
+}
+
+item-pane-sidenav .btn {
+  border-radius: var(--ag-zotero-radius) !important;
+  color: var(--ag-text-muted) !important;
+  transition: background-color 110ms ease, color 110ms ease;
+}
+
+item-pane-sidenav .btn:hover {
+  background-color: rgba(157, 180, 207, 0.14) !important;
+  color: var(--ag-text-bright) !important;
+}
+
+item-pane-sidenav .highlight {
+  border-radius: var(--ag-zotero-radius) !important;
+  background-color: color-mix(in srgb, var(--ag-accent) 34%, rgba(35, 42, 53, 0.6)) !important;
+  box-shadow: var(--ag-zotero-specular-rose) !important;
+}
+
+/* Attachment preview card polish */
+attachment-preview #preview {
+  border-radius: var(--ag-zotero-radius) !important;
+  border: 1px solid rgba(157, 180, 207, 0.16) !important;
+  box-shadow: 0 4px 14px rgba(6, 8, 12, 0.42) !important;
+}
+
+/* Splitters — crisp 1px outer border seam */
+splitter {
+  background-color: transparent !important;
+  border-color: var(--ag-plasma-border-outer) !important;
+}
+
+splitter[orient="horizontal"],
+#zotero-items-splitter,
+#zotero-context-splitter {
+  border-inline-start: 1px solid var(--ag-plasma-border-outer) !important;
+}
+
+splitter[orient="vertical"],
+#zotero-tag-selector-splitter {
+  border-top: 1px solid var(--ag-plasma-border-outer) !important;
+}
+
+splitter:hover {
+  background-color: color-mix(in srgb, var(--ag-accent) 45%, transparent) !important;
+}
+
+/* Tag selector container & smoked-glass tag pills */
+#zotero-tag-selector-container,
+:is(#zotero-tag-selector-container, .zotero-tag-selector-container) {
+  border-top: 1px solid var(--ag-plasma-border-outer) !important;
+  box-shadow: inset 0 1px 0 rgba(157, 180, 207, 0.10) !important;
+}
+
+.tag-selector-item {
+  background-color: rgba(35, 42, 53, 0.54);
+  border: none !important;
+  box-shadow: inset 0 0 0 1px rgba(157, 180, 207, 0.12);
+  border-radius: var(--ag-zotero-radius) !important;
+  color: var(--ag-text) !important;
+  transition: background-color 110ms ease, box-shadow 110ms ease;
+}
+
+.tag-selector-item:hover {
+  background-color: rgba(157, 180, 207, 0.16) !important;
+  box-shadow: inset 0 0 0 1px rgba(157, 180, 207, 0.24) !important;
+  color: var(--ag-text-bright) !important;
+}
+
+.tag-selector-item.selected:not(.colored) {
+  background: var(--ag-zotero-capsule-grad) !important;
+  color: var(--ag-text-bright) !important;
+  box-shadow:
+    inset 0 1px 0 var(--ag-title-active-rim),
+    inset 0 0 0 1px var(--ag-plasma-border-outer) !important;
+}
+
+.tag-selector-filter-container {
+  border-top: 1px solid var(--ag-plasma-border-outer) !important;
+  background-color: rgba(16, 20, 26, 0.50) !important;
+  padding: 4px 6px !important;
+}
+
+.tag-selector-filter-container .search input,
+.tag-selector-filter-container search-textbox {
+  background-color: rgba(14, 18, 24, 0.78) !important;
+  border: 1px solid rgba(157, 180, 207, 0.16) !important;
+  border-radius: var(--ag-zotero-radius) !important;
+  color: var(--ag-text-bright) !important;
+}
+
+.tag-selector-actions {
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  border-radius: var(--ag-zotero-radius) !important;
+  color: var(--ag-text-muted) !important;
+}
+
+.tag-selector-actions:hover {
+  background-color: rgba(157, 180, 207, 0.14) !important;
+  border-color: rgba(157, 180, 207, 0.16) !important;
+  color: var(--ag-text-bright) !important;
+}
+
+/* Links & metadata fields in right pane */
+a,
+.text-link {
+  color: var(--ag-link) !important;
+}
+
+a:hover,
+.text-link:hover {
+  color: var(--ag-text-bright) !important;
+}

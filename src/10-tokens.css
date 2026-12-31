@@ -1,0 +1,123 @@
+/* 10-tokens.css — Map Zotero 11 native CSS tokens to AeroGris / AeroGris Sol */
+
+:root,
+window,
+dialog,
+#main-window {
+  /* Core Zotero surface tokens -> AeroGris Studio Glass (Dark) */
+  --color-background: var(--ag-plasma-dialog-deep) !important;
+  --color-background30: rgba(22, 26, 33, 0.30) !important;
+  --color-background50: rgba(22, 26, 33, 0.50) !important;
+  --color-background70: rgba(22, 26, 33, 0.70) !important;
+
+  --color-sidepane: var(--ag-plasma-surface-mid) !important;
+  --color-tabbar: var(--ag-plasma-surface-deep) !important;
+  --color-toolbar: var(--ag-plasma-surface-upper) !important;
+  --color-button: var(--ag-plasma-surface-bottom) !important;
+  --color-control: var(--ag-plasma-surface-deep) !important;
+  --color-menu: rgba(29, 34, 42, 0.96) !important;
+  --color-menu-opaque: var(--ag-plasma-dialog-mid) !important;
+
+  --color-border: rgba(157, 180, 207, 0.16) !important;
+  --color-border50: rgba(157, 180, 207, 0.09) !important;
+  --color-panedivider: var(--ag-plasma-border-outer) !important;
+
+  /* Zebra stripes & subtle mixes */
+  --color-stripe: rgba(157, 180, 207, 0.04) !important;
+  --color-stripe-on-background: #1a1f27 !important;
+  --color-quinary-on-background: #202630 !important;
+  --color-quarternary-on-background: #28303c !important;
+  --color-quinary-on-sidepane: #232a35 !important;
+  --color-quarternary-on-sidepane: #2d3543 !important;
+
+  /* Scrollbars */
+  --color-scrollbar: rgba(139, 154, 176, 0.34) !important;
+  --color-scrollbar-hover: rgba(157, 180, 207, 0.56) !important;
+  --color-scrollbar-background: transparent !important;
+
+  /* Text / foreground hierarchy */
+  --fill-primary: var(--ag-text) !important;
+  --fill-secondary: var(--ag-text-muted) !important;
+  --fill-tertiary: rgba(166, 172, 180, 0.58) !important;
+  --fill-quarternary: rgba(157, 180, 207, 0.14) !important;
+  --fill-quinary: rgba(157, 180, 207, 0.08) !important;
+  --fill-senary: rgba(157, 180, 207, 0.04) !important;
+
+  /* AeroGris Sol accent overrides (replaces GTK SelectedItem slate-blue) */
+  --color-accent: var(--ag-accent) !important;
+  --color-accent-text: var(--ag-text-bright) !important;
+  --accent-blue: var(--ag-link) !important;
+  --accent-blue10: color-mix(in srgb, var(--ag-accent) 28%, transparent) !important;
+  --accent-blue30: color-mix(in srgb, var(--ag-accent) 46%, transparent) !important;
+  --accent-blue50: color-mix(in srgb, var(--ag-accent) 68%, transparent) !important;
+  --accent-green: var(--ag-positive) !important;
+  --accent-gold: var(--ag-neutral) !important;
+  --accent-orange: var(--ag-ubuntu-terracotta) !important;
+  --accent-red: var(--ag-negative) !important;
+  --accent-teal: #5f9ea8 !important;
+  --accent-white: var(--ag-text-bright) !important;
+
+  --color-invalid: #e07b77 !important;
+  --color-invalid-background: #3a1f22 !important;
+
+  /* Derived Zotero material tokens */
+  --material-background: var(--color-background) !important;
+  --material-background50: var(--color-background50) !important;
+  --material-background70: var(--color-background70) !important;
+  --material-button: var(--color-button) !important;
+  --material-control: var(--color-control) !important;
+  --material-menu: var(--color-menu) !important;
+  --material-sidepane: var(--color-sidepane) !important;
+  --material-tabbar: var(--color-tabbar) !important;
+  --material-toolbar: var(--color-toolbar) !important;
+  --material-panedivider: 1px solid var(--ag-plasma-border-outer) !important;
+  --material-border: 1px solid rgba(157, 180, 207, 0.16) !important;
+  --material-border50: 1px solid rgba(157, 180, 207, 0.09) !important;
+  --material-border-quinary: 1px solid rgba(157, 180, 207, 0.08) !important;
+  --material-border-quarternary: 1px solid rgba(157, 180, 207, 0.14) !important;
+
+  /* Focus ring & form background */
+  --color-focus-border: var(--ag-link) !important;
+  --color-focus-outer-border: color-mix(in srgb, var(--ag-accent) 44%, transparent) !important;
+  --color-form-element-base-background: var(--ag-plasma-surface-deep) !important;
+
+  /* AeroGris Oxygen Studio Glass reusable gradients & bevels */
+  --ag-zotero-bar-grad: linear-gradient(
+    180deg,
+    var(--ag-plasma-surface-top) 0%,
+    var(--ag-plasma-surface-upper) 26%,
+    var(--ag-plasma-surface-mid) 78%,
+    var(--ag-plasma-surface-bottom) 100%
+  );
+  --ag-zotero-smoked-bar: linear-gradient(
+    180deg,
+    rgba(24, 29, 36, 0.44) 0%,
+    rgba(18, 22, 29, 0.60) 100%
+  );
+  --ag-zotero-smoked-tab: rgba(24, 29, 36, 0.48);
+  --ag-zotero-smoked-hover: rgba(157, 180, 207, 0.14);
+  --ag-zotero-card-grad: linear-gradient(
+    180deg,
+    rgba(35, 42, 53, 0.50) 0%,
+    rgba(22, 26, 33, 0.62) 100%
+  );
+  --ag-zotero-capsule-grad: linear-gradient(
+    180deg,
+    var(--ag-title-active-top) 0%,
+    var(--ag-title-active-upper) 26%,
+    var(--ag-title-active-mid) 54%,
+    var(--ag-title-active-deep) 80%,
+    var(--ag-title-active-bottom) 100%
+  );
+  --ag-zotero-dialog-4stop: linear-gradient(
+    180deg,
+    var(--ag-plasma-dialog-top) 0%,
+    var(--ag-plasma-dialog-mid) 48%,
+    var(--ag-plasma-dialog-deep) 84%,
+    var(--ag-plasma-dialog-bottom) 100%
+  );
+  --ag-zotero-specular: inset 0 1px 0 rgba(157, 180, 207, 0.22);
+  --ag-zotero-specular-rose: inset 0 1px 0 rgba(191, 140, 162, 0.30);
+  --ag-zotero-shadow-panel: 0 8px 24px rgba(6, 8, 12, 0.54);
+  --ag-zotero-rim-top: rgba(157, 180, 207, 0.26);
+}
